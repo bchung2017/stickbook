@@ -4,7 +4,7 @@ import { TAU, STAND, reach, fig, rect, seg } from '../src/kit.js';
 export default {
   name: 'pump_lever',
   description: 'Both hands on the end of a long lever, working it up and down, the body rocking with it. Faces left in the film.',
-  status: 'unreviewed', source: 'rouse_2d.js: pump', film: { x: 900, H: 420 }, faces: 'left', actors: 1, duration: 1 / 0.75, loop: true,
+  status: 'approved', source: 'rouse_2d.js: pump', film: { x: 900, H: 420 }, faces: 'left', actors: 1, duration: 1 / 0.75, loop: true,
   issues: ['On the down-stroke the lever end drops 45 to 65 px below where a straight arm reaches, so the hands come off it. Same in the film. Needs the knees to bend.'],
   props: ['lever', 'post'], window: [520, 620], params: {},
   draw(g, u, { looks }) {

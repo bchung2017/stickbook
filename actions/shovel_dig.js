@@ -4,7 +4,7 @@ import { digger, poly } from '../src/kit.js';
 export default {
   name: 'shovel_dig',
   description: 'One shovelful every 2.4 s: blade pushed into the pile at the feet, levered up loaded, lifted and thrown forward.',
-  status: 'unreviewed', source: 'rouse_2d.js: stoker, bury (digAt, digger)', film: { x: 290, H: 420 }, faces: 'right', actors: 1, duration: 2.4, loop: true,
+  status: 'approved', source: 'rouse_2d.js: stoker, bury (digAt, digger)', film: { x: 290, H: 420 }, faces: 'right', actors: 1, duration: 2.4, loop: true,
   props: ['shovel', 'pile'], params: { load: 'colour of what is dug (default coal)', to: 'film point the load is thrown to', pile: 'draw the pile (default true)' }, window: [90, 720],
   draw(g, t, { looks, load = '#141010', to = [660, 1000], pile = true }) {
     const x = 290, H = 420;

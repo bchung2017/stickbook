@@ -2,6 +2,7 @@
 import { ACTIONS } from './actions/index.js';
 import { play, GY } from './src/play.js';
 // One strip per action: 8 frames left to right, time under each. Returns a PNG data URL.
+const COATS = [{ coat: '#c9482b' }, { coat: '#3a6ea5' }, { coat: '#d9a441' }];
 window.strip = (name) => {
   const a = ACTIONS[name], [x0, W] = a.window, top = 560, bottom = 80, s = Math.min(0.5, 380 / W), n = 8;
   const times = a.samples || Array.from({ length: n }, (_, i) => (a.duration || 2) * i / (a.loop ? n : n - 1));
@@ -15,12 +16,20 @@ window.strip = (name) => {
     g.fillStyle = i % 2 ? '#0d2140' : '#0b1d39'; g.fillRect(0, 0, cw, ch);
     g.fillStyle = '#16305a'; g.fillRect(0, top * s, cw, bottom * s);
     g.save(); g.scale(s, s); g.translate(-x0, top - GY);
-    play(g, a, t, { x: a.film.x, y: GY });
+    play(g, a, t, { x: a.film.x, y: GY, looks: a.actors > 1 ? COATS : [] });   // coats only to tell several actors apart
     g.restore();
     g.fillStyle = '#fda22d'; g.font = '14px sans-serif'; g.fillText(`${t.toFixed(2)} s`, 6, ch - 7);
     g.restore();
   });
   return c.toDataURL('image/png');
+};
+// The worst miss of any declared contact while it is supposed to hold, in body heights; null if the action declares none.
+window.miss = (name) => {
+  const a = ACTIONS[name]; if (a.contactFrom === undefined) return null;
+  const g = document.createElement('canvas').getContext('2d'), end = a.contactTo ?? a.contactFrom + 4;
+  let worst = 0;
+  for (let t = a.contactFrom; t <= end; t += 1 / 30) worst = Math.max(worst, play(g, a, t, { x: a.film.x, y: GY }).miss || 0);
+  return worst;
 };
 window.NAMES = Object.keys(ACTIONS); window.READY = true;
 </script>

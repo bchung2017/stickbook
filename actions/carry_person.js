@@ -4,7 +4,7 @@ import { clamp01, smooth, lerp, LIE, STAND, walk, steps, reach, fig } from '../s
 export default {
   name: 'carry_person',
   description: 'Two men carry a third, lying face up between them, one at the shoulders and one at the knees, then lower him.',
-  status: 'unreviewed', source: 'rouse_2d.js: carry()', film: { x: 0, H: 400 }, faces: 'right', actors: 3, duration: 4.0, loop: false, travels: 170,
+  status: 'approved', source: 'rouse_2d.js: carry()', film: { x: 0, H: 400 }, faces: 'right', actors: 3, duration: 4.0, loop: false, travels: 170,
   props: [], window: [-260, 1300], samples: [0.2, 0.9, 1.6, 2.3, 3.0, 3.3, 3.6, 4.0],
   params: { distance: 'film px carried before he is laid down (default 620)', speed: 'walking speed multiplier (default 1)', lower: 'film px he is lowered at the end (default 45, onto a bed)' },
   looks: ['the one carried', 'man at the shoulders', 'man at the knees'],

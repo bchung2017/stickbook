@@ -4,7 +4,7 @@ import { smooth, lerp, mix, wield, crouch, fig, rect, ell, seg } from '../src/ki
 export default {
   name: 'swing_maul',
   description: 'Two-handed overhead swing of a long tool onto a target in front of the feet; with the stake, every blow drives it further in.',
-  status: 'unreviewed', source: 'rouse_2d.js: rush', film: { x: 640, H: 420 }, faces: 'right', actors: 1, duration: 1.4, loop: true,
+  status: 'approved', source: 'rouse_2d.js: rush', film: { x: 640, H: 420 }, faces: 'right', actors: 1, duration: 1.4, loop: true,
   props: ['maul', 'stake'], params: { stake: 'draw the stake and the chips off it (default true)' }, window: [440, 520],
   draw(g, t, { looks, stake = true }) {
     const H = 420, X = 640, T = 1.4, n = Math.floor(t / T), c = t - n * T, len = 0.42;

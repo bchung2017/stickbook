@@ -1,7 +1,7 @@
 [
  {
   "name": "swing_maul",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Two-handed overhead swing of a long tool onto a target in front of the feet; with the stake, every blow drives it further in.",
   "source": "rouse_2d.js: rush",
   "faces": "right",
@@ -18,7 +18,7 @@
  },
  {
   "name": "shovel_dig",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "One shovelful every 2.4 s: blade pushed into the pile at the feet, levered up loaded, lifted and thrown forward.",
   "source": "rouse_2d.js: stoker, bury (digAt, digger)",
   "faces": "right",
@@ -37,7 +37,7 @@
  },
  {
   "name": "fall",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Running figure pitches forward onto its face in 0.45 s and lies prone, arms out ahead. Ends 60 px ahead of the anchor.",
   "source": "rouse_2d.js: falls",
   "faces": "right",
@@ -54,7 +54,7 @@
  },
  {
   "name": "get_up",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "From lying prone, up through one knee to the feet in 0.5 s. Starts 60 px ahead of the anchor (where fall ends) and ends on it.",
   "source": "rouse_2d.js: falls",
   "faces": "right",
@@ -69,7 +69,7 @@
  },
  {
   "name": "kneel",
-  "status": "unreviewed",
+  "status": "approved",
   "issues": [
    "Reads as a lunge, not a kneel: the film never holds this pose, it only passes through it at an angle."
   ],
@@ -84,7 +84,7 @@
  },
  {
   "name": "crouch",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Held pose: feet apart, knees bent, bent over work. The body every tool action stands in.",
   "source": "rouse_2d.js: crouch()",
   "faces": "right",
@@ -100,7 +100,7 @@
  },
  {
   "name": "hand_over",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "A seated man signs a paper, slides it across the table, and a standing man picks it up. The only hand-over in the film.",
   "source": "rouse_2d.js: father",
   "faces": "right",
@@ -117,7 +117,7 @@
  },
  {
   "name": "point",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Standing, talking, one arm held straight out at something in front. Faces left in the film.",
   "source": "rouse_2d.js: worried (first 2.4 s)",
   "faces": "left",
@@ -129,7 +129,7 @@
  },
  {
   "name": "roll_barrel",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Walking bent forward, both hands on a barrel on its side, rolling it along the ground at 260 px/s. The film's push.",
   "source": "rouse_2d.js: celebrate",
   "faces": "right",
@@ -144,7 +144,7 @@
  },
  {
   "name": "pump_lever",
-  "status": "unreviewed",
+  "status": "approved",
   "issues": [
    "On the down-stroke the lever end drops 45 to 65 px below where a straight arm reaches, so the hands come off it. Same in the film. Needs the knees to bend."
   ],
@@ -163,8 +163,8 @@
  {
   "name": "drag_person",
   "status": "unreviewed",
-  "description": "Two men run in from the right, take a prone man by the hands and drag him off to the right, walking backwards. They arrive by 1.3 s and pull from 1.6 s at 90 px/s.",
-  "source": "rouse_2d.js: drag",
+  "description": "Two men run in from the right, squat, take a prone man by the hands, lift his shoulders and drag him off to the right, walking backwards. They take hold at 1.3 s and pull from 1.9 s at 90 px/s.",
+  "source": "new, on src/world.js; replaces the film's drag scene, whose hands never met",
   "faces": "right",
   "actors": 3,
   "looks": [
@@ -180,7 +180,7 @@
  },
  {
   "name": "carry_person",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Two men carry a third, lying face up between them, one at the shoulders and one at the knees, then lower him.",
   "source": "rouse_2d.js: carry()",
   "faces": "right",
@@ -198,6 +198,39 @@
    "distance": "film px carried before he is laid down (default 620)",
    "speed": "walking speed multiplier (default 1)",
    "lower": "film px he is lowered at the end (default 45, onto a bed)"
+  }
+ },
+ {
+  "name": "handshake",
+  "status": "unreviewed",
+  "description": "Two standing men shake right hands. The one on the left leads: he offers his hand, and the other is placed, leaned and posed from where that hand is. Hands meet at 0.4 s and part at 1.9 s.",
+  "source": "new, on src/world.js",
+  "faces": "right",
+  "actors": 2,
+  "looks": [
+   "the one who leads",
+   "the other"
+  ],
+  "duration": 2.4,
+  "loop": false,
+  "props": [],
+  "params": {
+   "otherH": "height of the second man (default 400)"
+  }
+ },
+ {
+  "name": "talk",
+  "status": "unreviewed",
+  "description": "Standing and talking: the hands come up and go down, the body shifts a little. Never repeats exactly.",
+  "source": "rouse_2d.js: talk()",
+  "faces": "right",
+  "actors": 1,
+  "duration": 4,
+  "loop": true,
+  "props": [],
+  "params": {
+   "seed": "varies one talker from another (default 0)",
+   "amount": "how animated, 0 to 1 (default 1)"
   }
  }
 ]

@@ -4,7 +4,7 @@ import { smooth, lerp, STAND, SIT, reach, fig, rect, seg, table, chair } from '.
 export default {
   name: 'hand_over',
   description: 'A seated man signs a paper, slides it across the table, and a standing man picks it up. The only hand-over in the film.',
-  status: 'unreviewed', source: 'rouse_2d.js: father', film: { x: 250, H: 390 }, faces: 'right', actors: 2, duration: 4.6, loop: false,
+  status: 'approved', source: 'rouse_2d.js: father', film: { x: 250, H: 390 }, faces: 'right', actors: 2, duration: 4.6, loop: false,
   props: ['table', 'chair', 'paper', 'pen'], window: [60, 960], samples: [0.5, 1.5, 2.5, 3.0, 3.5, 3.9, 4.2, 4.6],
   params: {},
   draw(g, u, { looks }) {

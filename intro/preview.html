@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><script type="module">
+import { ACTIONS } from '../actions/index.js';
+import { drawIntro, INTRO_SECONDS } from './sequence.js';
+// Two samples: a person from a real script (words taken from it), and a placeholder showing a tool as the detail.
+const WHO = {
+  rouse: { name: 'Henry Rouse', role: 'Schoolteacher. Lumberman. Legislator. 37.', color: '#7a5434', look: { skin: '#e8b890', hair: '#3a2416', shirt: '#efe6d2', trousers: '#9a8e78', shoes: '#1a1210' },
+    action: ACTIONS.talk, params: { seed: 2 }, focus: 'handR', freezeAt: 2.2 },
+  sample: { name: 'First Last', role: 'Role, from a source. Age.', color: '#9a3a2a', look: { skin: '#d8a070', hair: '#2a1a10', hat: 'cap', hatColor: '#3a3028', trousers: '#5a4a36', shoes: '#1a1210' },
+    action: ACTIONS.swing_maul, params: {}, focus: 'toolTip', freezeAt: 0.62 },
+};
+const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+window.SECONDS = INTRO_SECONDS;
+window.frame = (name, t) => { drawIntro(g, t, WHO[name], { W, H }); return c.toDataURL('image/jpeg', 0.92); };
+document.fonts.ready.then(() => { window.READY = true; });
+</script>

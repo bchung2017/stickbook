@@ -4,7 +4,7 @@ import { walk, steps, reach, fig, rollBarrel } from '../src/kit.js';
 export default {
   name: 'roll_barrel',
   description: 'Walking bent forward, both hands on a barrel on its side, rolling it along the ground at 260 px/s. The film\'s push.',
-  status: 'unreviewed', source: 'rouse_2d.js: celebrate', film: { x: 0, H: 420 }, faces: 'right', actors: 1, duration: 0, loop: true, travels: 260,
+  status: 'approved', source: 'rouse_2d.js: celebrate', film: { x: 0, H: 420 }, faces: 'right', actors: 1, duration: 0, loop: true, travels: 260,
   props: ['barrel'], window: [-200, 1300], samples: [0, 0.4, 0.8, 1.2, 1.6, 2.0, 2.4, 2.8], params: {},
   draw(g, tt, { looks }) {
     const H = 420, x = tt * 260, bx = x + 0.42 * H, r = 0.12 * H;

@@ -24,23 +24,42 @@ comment at the top of `src/stick.js`); leave it out for plain figures. `mirror` 
 `registry.json` is the machine-readable list (name, description, actors, props, parameters, duration, status, known
 issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 frames per action.
 
-| Action | From scene | What it is |
-|---|---|---|
-| `swing_maul` | rush | Two-handed overhead swing onto a stake |
-| `shovel_dig` | stoker, bury | Dig at the feet and throw |
-| `fall` | falls | Running figure pitches onto its face |
-| `get_up` | falls | Prone, through one knee, to standing |
-| `crouch` | (helper) | Held pose, bent over work |
-| `kneel` | falls | Held pose. Known issue: reads as a lunge |
-| `hand_over` | father | Seated man slides a paper across a table, standing man takes it |
-| `point` | worried | Standing, one arm held out |
-| `roll_barrel` | celebrate | Walking, pushing a barrel along the ground |
-| `pump_lever` | pump | Working a long lever. Known issue: hands leave it on the down-stroke |
-| `drag_person` | drag | Two men drag a third by the hands |
-| `carry_person` | carried | Two men carry a third and lay him down |
+| Action | Status | From | What it is |
+|---|---|---|---|
+| `swing_maul` | approved | film: rush | Two-handed overhead swing onto a stake |
+| `shovel_dig` | approved | film: stoker, bury | Dig at the feet and throw |
+| `fall` | approved | film: falls | Running figure pitches onto its face |
+| `get_up` | approved | film: falls | Prone, through one knee, to standing |
+| `crouch` | approved | film helper | Held pose, bent over work |
+| `kneel` | approved | film: falls | Held pose. Known issue: reads as a lunge |
+| `hand_over` | approved | film: father | Seated man slides a paper across a table, standing man takes it |
+| `point` | approved | film: worried | Standing, one arm held out |
+| `roll_barrel` | approved | film: celebrate | Walking, pushing a barrel along the ground |
+| `pump_lever` | approved | film: pump | Working a long lever. Known issue: hands leave it on the down-stroke |
+| `carry_person` | approved | film: carried | Two men carry a third and lay him down |
+| `drag_person` | unreviewed | new, contact-solved | Two men take a prone man by the hands and drag him |
+| `handshake` | unreviewed | new, contact-solved | Two standing men shake hands |
+| `talk` | unreviewed | film: talk() | Standing and talking |
 
-Not in the film, so not here yet: climbing a ladder, turning a crank, recoiling with the face shielded, and a
-standing hand-to-hand pass.
+Not here yet: climbing a ladder, turning a crank, recoiling with the face shielded.
+
+## Contact (`src/world.js`)
+
+When two bodies touch, or a body touches a thing, the contact is declared and the bodies are solved from it. A world
+holds entities with components. One entity is the root, placed by hand: the one who leads. Every other body is solved
+backwards from the point where it holds something already solved: where it stands, how far it leans, where its arms
+go. A dragged body hangs from its hands with its heels on the ground. Nobody types a distance between two people.
+
+Every link is measured after solving. An action that uses contact reports `miss` (the worst gap, in body heights) and
+declares `contactFrom` / `contactTo`; `npm run preview` samples it 30 times a second and fails above 2%.
+
+## Introductions (`intro/`)
+
+- `intro/detect.js`: which people in a brief are major. No model: share of narration words, sections present, with
+  pronouns carried to the last person named. `node intro/detect.js brief.md "Name One" "Name Two"`.
+- `intro/sequence.js`: `INTRO`, the sequence every introduction follows, as data (per beat: seconds, cut, camera,
+  light, action, text), and `drawIntro()`, which plays it for one person with one stickbook action.
+- `node intro/render.mjs` renders the two samples to `previews/intro_*.mp4` and a strip each.
 
 ## Adding an action
 

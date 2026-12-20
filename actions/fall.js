@@ -7,7 +7,7 @@ export const hipOf = (p, H) => GY - (p.air || 0) * H - hipUp(p, H), hipLie = (H)
 export default {
   name: 'fall',
   description: 'Running figure pitches forward onto its face in 0.45 s and lies prone, arms out ahead. Ends 60 px ahead of the anchor.',
-  status: 'unreviewed', source: 'rouse_2d.js: falls', film: { x: 560, H: 420 }, faces: 'right', actors: 1, duration: 0.45, loop: false, hold: 'prone',
+  status: 'approved', source: 'rouse_2d.js: falls', film: { x: 560, H: 420 }, faces: 'right', actors: 1, duration: 0.45, loop: false, hold: 'prone',
   props: [], window: [300, 720], samples: [0, 0.1, 0.18, 0.26, 0.34, 0.45, 1.2, 1.5],
   params: { from: 'pose it falls from (default a running stride)', travel: 'carry on forward as a running body does (default false: the camera tracks)', struggle: 'after 1 s, push the face into the ground (default false)' },
   draw(g, t, { looks, from = run(0.25), travel = false, struggle = false }) {
