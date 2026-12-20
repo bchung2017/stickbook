@@ -19,7 +19,7 @@ function limb(name, t) {
 export default {
   name: 'climb_ladder',
   description: 'Climbing a leaning ladder, facing it, one limb at a time so three are always on the ladder: feet on the rungs, hands on the rails. About one rung a second.',
-  status: 'approved', source: 'new, contact-first: feet placed on rungs and hands on the rails, the body follows', film: { x: 560, H }, faces: 'right', actors: 1, duration: 4, loop: false,
+  status: 'unreviewed', issues: ['ladder is drawn as one line and reads as a rope', 'knees cross the ladder', 'drawn from text, no side-view picture seen'], source: 'new, contact-first: feet placed on rungs and hands on the rails, the body follows', film: { x: 560, H }, faces: 'right', actors: 1, duration: 4, loop: false,
   reference: { query: 'person climbing ladder side view', from: 'text only: OSHA, ANSI/ALI and Nationwide ladder guidance; image sources refused the requests, so no pictures were seen',
     shows: ['face the ladder, body near the middle of the rungs', 'three points of contact at all times: move one hand or one foot, never two together', 'ladder set at about 75 degrees (1 out for every 4 up)'] },
   props: ['ladder', 'wall'], params: { rungs: 'how many rungs the ladder has (default 11)', wall: 'draw the wall it leans on (default true)' },

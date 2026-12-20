@@ -244,7 +244,12 @@
  },
  {
   "name": "climb_ladder",
-  "status": "approved",
+  "status": "unreviewed",
+  "issues": [
+   "ladder is drawn as one line and reads as a rope",
+   "knees cross the ladder",
+   "drawn from text, no side-view picture seen"
+  ],
   "description": "Climbing a leaning ladder, facing it, one limb at a time so three are always on the ladder: feet on the rungs, hands on the rails. About one rung a second.",
   "source": "new, contact-first: feet placed on rungs and hands on the rails, the body follows",
   "reference": {
