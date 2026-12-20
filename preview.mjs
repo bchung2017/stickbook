@@ -10,9 +10,13 @@ import { ACTIONS } from './actions/index.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');   // resolves a global install too (NODE_PATH)
 const root = path.dirname(fileURLToPath(import.meta.url));
-const keys = ['name', 'status', 'issues', 'description', 'source', 'faces', 'actors', 'looks', 'duration', 'loop', 'hold', 'travels', 'props', 'params'];
+const keys = ['name', 'status', 'issues', 'description', 'source', 'reference', 'faces', 'actors', 'looks', 'duration', 'loop', 'hold', 'travels', 'props', 'params'];
 fs.writeFileSync(path.join(root, 'registry.json'), JSON.stringify(Object.values(ACTIONS).map((a) => Object.fromEntries(keys.filter((k) => a[k] !== undefined).map((k) => [k, a[k]]))), null, 1) + '\n');
 
+// A new action must say what real-world references it was drawn from, before anyone is asked to review it.
+for (const a of Object.values(ACTIONS)) if (a.status !== 'approved' && a.source.startsWith('new') && !a.reference?.shows?.length) {
+  console.error(`${a.name}: a new action needs a reference (search "<action> side view", note what the pictures show)`); process.exitCode = 1;
+}
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' };
 const server = http.createServer((req, res) => {
   const file = path.join(root, path.normalize(new URL(req.url, 'http://x').pathname));

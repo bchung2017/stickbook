@@ -2,8 +2,17 @@
  {
   "name": "swing_maul",
   "status": "unreviewed",
-  "description": "Two-handed overhead swing of a long tool onto a target out in front, as one smooth arc with the arms long; with the stake, every blow drives it further in.",
-  "source": "rouse_2d.js: rush, with the swing redrawn as an arc and the man stood further back",
+  "description": "Two-handed overhead swing of a long tool onto a target out in front: hands from above the head down to hip height, arms straightening; with the stake, every blow drives it further in.",
+  "source": "new: stance and stake from rouse_2d.js rush, the swing redrawn from references",
+  "reference": {
+   "query": "sledgehammer swing side view",
+   "from": "four side views supplied by the operator: a silhouette mid-swing, a man with the hammer overhead, two men driving stakes",
+   "shows": [
+    "blow: hands at hip height under the shoulders, arms nearly straight, handle almost level, head out in front",
+    "top: hands just above the head, close together, elbows bent, hammer head up and behind",
+    "feet apart, front knee bent, body leaning into the blow"
+   ]
+  },
   "faces": "right",
   "actors": 1,
   "duration": 1.4,

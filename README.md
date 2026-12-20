@@ -27,7 +27,7 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 
 | Action | Status | From | What it is |
 |---|---|---|---|
-| `swing_maul` | unreviewed | film: rush, swing redrawn | Two-handed overhead swing onto a stake, one arc, arms long |
+| `swing_maul` | unreviewed | new, from references | Two-handed overhead swing onto a stake: hands from above the head down to hip height |
 | `shovel_dig` | approved | film: stoker, bury | Dig at the feet and throw |
 | `fall` | approved | film: falls | Running figure pitches onto its face |
 | `get_up` | approved | film: falls | Prone, through one knee, to standing |
@@ -65,10 +65,17 @@ declares `contactFrom` / `contactTo`; `npm run preview` samples it 30 times a se
 
 ## Adding an action
 
-1. Write `actions/<name>.js` in the coordinates of the scene it comes from (ground line y = 1090), with `film: { x, H }`
-   naming its anchor and figure height. `play()` does the placing, scaling and mirroring.
-2. List it in `actions/index.js`.
-3. `npm run preview`, look at the strip, and set `status: 'approved'` once the operator has passed it.
+1. Look first. Search the web for "<action> side view" and study at least three pictures or clips of real people
+   doing it. Write what they show into the action's `reference` field: where the hands are at each end of the motion,
+   which way any tool points, how the feet and body are set. Draw from that, not from imagination.
+2. Write `actions/<name>.js` in film coordinates (ground line y = 1090), with `film: { x, H }` naming its anchor and
+   figure height. `play()` does the placing, scaling and mirroring.
+3. Anything that touches (hands on a tool, a person, a rung) goes through `src/world.js` or reports `miss`, and
+   declares `contactFrom` / `contactTo`.
+4. List it in `actions/index.js` and run `npm run preview -- --clip <name>`. It fails if a new action has no
+   reference or a contact misses by more than 2% of figure height.
+5. Compare the strip against the references yourself before showing it. Then the operator reviews the strip and clip
+   once; set `status: 'approved'` when they pass it. A later change puts it back to `unreviewed`.
 
 `status` starts as `unreviewed`. Only approved actions should be offered to a script.
 
