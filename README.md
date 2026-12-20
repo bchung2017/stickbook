@@ -22,11 +22,12 @@ comment at the top of `src/stick.js`); leave it out for plain figures. `mirror` 
 ## The dictionary
 
 `registry.json` is the machine-readable list (name, description, actors, props, parameters, duration, status, known
-issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 frames per action.
+issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 frames per action. Add `--clip` for
+`previews/<name>.mp4`, the action in motion.
 
 | Action | Status | From | What it is |
 |---|---|---|---|
-| `swing_maul` | approved | film: rush | Two-handed overhead swing onto a stake |
+| `swing_maul` | unreviewed | film: rush, swing redrawn | Two-handed overhead swing onto a stake, one arc, arms long |
 | `shovel_dig` | approved | film: stoker, bury | Dig at the feet and throw |
 | `fall` | approved | film: falls | Running figure pitches onto its face |
 | `get_up` | approved | film: falls | Prone, through one knee, to standing |

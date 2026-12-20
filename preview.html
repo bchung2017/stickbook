@@ -31,5 +31,16 @@ window.miss = (name) => {
   for (let t = a.contactFrom; t <= end; t += 1 / 30) worst = Math.max(worst, play(g, a, t, { x: a.film.x, y: GY }).miss || 0);
   return worst;
 };
+// One frame of an action on its own, for a clip: the action's window at 720 px high.
+window.clipInfo = (name) => { const a = ACTIONS[name]; return { seconds: a.loop ? (a.duration || 2) * 3 : (a.samples ? a.samples.at(-1) : a.duration || 2) + 0.5 }; };
+window.clipFrame = (name, t) => {
+  const a = ACTIONS[name], [x0, W] = a.window, top = 560, bottom = 80, s = 720 / (top + bottom);
+  const c = document.createElement('canvas'); c.width = Math.round(W * s / 2) * 2; c.height = 720;
+  const g = c.getContext('2d');
+  g.fillStyle = '#0b1d39'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#16305a'; g.fillRect(0, top * s, c.width, bottom * s);
+  g.scale(s, s); g.translate(-x0, top - GY);
+  play(g, a, t, { x: a.film.x, y: GY, looks: a.actors > 1 ? COATS : [] });
+  return c.toDataURL('image/jpeg', 0.92);
+};
 window.NAMES = Object.keys(ACTIONS); window.READY = true;
 </script>

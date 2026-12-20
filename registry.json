@@ -1,9 +1,9 @@
 [
  {
   "name": "swing_maul",
-  "status": "approved",
-  "description": "Two-handed overhead swing of a long tool onto a target in front of the feet; with the stake, every blow drives it further in.",
-  "source": "rouse_2d.js: rush",
+  "status": "unreviewed",
+  "description": "Two-handed overhead swing of a long tool onto a target out in front, as one smooth arc with the arms long; with the stake, every blow drives it further in.",
+  "source": "rouse_2d.js: rush, with the swing redrawn as an arc and the man stood further back",
   "faces": "right",
   "actors": 1,
   "duration": 1.4,
