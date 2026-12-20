@@ -37,8 +37,8 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 | `roll_barrel` | approved | film: celebrate | Walking, pushing a barrel along the ground |
 | `pump_lever` | approved | film: pump | Working a long lever. Known issue: hands leave it on the down-stroke |
 | `carry_person` | approved | film: carried | Two men carry a third and lay him down |
-| `drag_person` | unreviewed | new, contact-solved | Two men take a prone man by the hands and drag him |
-| `handshake` | unreviewed | new, contact-solved | Two standing men shake hands |
+| `drag_person` | approved | new, contact-solved | Two men take a prone man by the hands and drag him |
+| `handshake` | approved | new, contact-solved | Two standing men shake hands |
 | `talk` | unreviewed | film: talk() | Standing and talking |
 
 Not here yet: climbing a ladder, turning a crank, recoiling with the face shielded.
@@ -59,6 +59,7 @@ declares `contactFrom` / `contactTo`; `npm run preview` samples it 30 times a se
   pronouns carried to the last person named. `node intro/detect.js brief.md "Name One" "Name Two"`.
 - `intro/sequence.js`: `INTRO`, the sequence every introduction follows, as data (per beat: seconds, cut, camera,
   light, action, text), and `drawIntro()`, which plays it for one person with one stickbook action.
+- The sequence (three beats: detail, work, hold) is approved by the operator as the shape of every introduction.
 - `node intro/render.mjs` renders the two samples to `previews/intro_*.mp4` and a strip each.
 
 ## Adding an action

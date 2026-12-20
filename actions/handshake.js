@@ -7,7 +7,7 @@ const H = 420, UP = 0.4, DOWN = 1.9, OFFER = { ...STAND, lean: 6, armR: [52, 10,
 export default {
   name: 'handshake',
   description: 'Two standing men shake right hands. The one on the left leads: he offers his hand, and the other is placed, leaned and posed from where that hand is. Hands meet at 0.4 s and part at 1.9 s.',
-  status: 'unreviewed', source: 'new, on src/world.js', film: { x: 400, H: 420 }, faces: 'right', actors: 2, duration: 2.4, loop: false,
+  status: 'approved', source: 'new, on src/world.js', film: { x: 400, H: 420 }, faces: 'right', actors: 2, duration: 2.4, loop: false,
   props: [], window: [220, 520], samples: [0, 0.2, 0.4, 0.7, 1.0, 1.4, 1.9, 2.3], contactFrom: UP, contactTo: DOWN,
   params: { otherH: 'height of the second man (default 400)' }, looks: ['the one who leads', 'the other'],
   draw(g, u, { looks, otherH = 400 }) {

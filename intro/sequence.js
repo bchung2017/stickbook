@@ -9,6 +9,7 @@
 //   light    'scene': the place they are in. 'card': the place drains to a flat field of the character's colour
 //   action   'run': the character's signature action plays. 'freeze': it stops on its strongest frame
 //   text     what is written: nothing, or the name and the role line
+// Approved by the operator. Change the beats only with a new review of the rendered samples.
 export const INTRO = [
   { beat: 'detail', seconds: 0.8, cut: true, camera: { on: 'detail', zoom: 2.6, push: 0.1 }, light: 'scene', action: 'run', text: null },
   { beat: 'work', seconds: 1.2, cut: true, camera: { on: 'figure', zoom: 1.0, push: 0.03 }, light: 'scene', action: 'run', text: null },

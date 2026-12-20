@@ -18,7 +18,7 @@ function grab(looks) {
 export default {
   name: 'drag_person',
   description: 'Two men run in from the right, squat, take a prone man by the hands, lift his shoulders and drag him off to the right, walking backwards. They take hold at 1.3 s and pull from 1.9 s at 90 px/s.',
-  status: 'unreviewed', source: 'new, on src/world.js; replaces the film\'s drag scene, whose hands never met', film: { x: 190, H: 420 }, faces: 'right', actors: 3, duration: 0, loop: false, travels: SPEED,
+  status: 'approved', source: 'new, on src/world.js; replaces the film\'s drag scene, whose hands never met', film: { x: 190, H: 420 }, faces: 'right', actors: 3, duration: 0, loop: false, travels: SPEED,
   props: [], window: [-80, 1300], samples: [0.5, 1.0, 1.3, 1.6, 1.9, 2.6, 3.6, 5.0], contactFrom: GRAB,
   params: {}, looks: ['the one dragged', 'far rescuer', 'near rescuer'],
   draw(g, u, { looks }) {
