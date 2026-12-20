@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#091932"><script type="module">
+import { ACTIONS } from './actions/index.js';
+import { play, GY } from './src/play.js';
+// One strip per action: 8 frames left to right, time under each. Returns a PNG data URL.
+window.strip = (name) => {
+  const a = ACTIONS[name], [x0, W] = a.window, top = 560, bottom = 80, s = Math.min(0.5, 380 / W), n = 8;
+  const times = a.samples || Array.from({ length: n }, (_, i) => (a.duration || 2) * i / (a.loop ? n : n - 1));
+  const cw = Math.round(W * s), ch = Math.round((top + bottom) * s) + 26;
+  const c = document.createElement('canvas'); c.width = cw * times.length; c.height = ch + 30;
+  const g = c.getContext('2d');
+  g.fillStyle = '#091932'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = '#f8e3c4'; g.font = '600 18px sans-serif'; g.fillText(`${a.name}  (${a.source})`, 8, 21);
+  times.forEach((t, i) => {
+    g.save(); g.translate(i * cw, 30); g.beginPath(); g.rect(0, 0, cw, ch); g.clip();
+    g.fillStyle = i % 2 ? '#0d2140' : '#0b1d39'; g.fillRect(0, 0, cw, ch);
+    g.fillStyle = '#16305a'; g.fillRect(0, top * s, cw, bottom * s);
+    g.save(); g.scale(s, s); g.translate(-x0, top - GY);
+    play(g, a, t, { x: a.film.x, y: GY });
+    g.restore();
+    g.fillStyle = '#fda22d'; g.font = '14px sans-serif'; g.fillText(`${t.toFixed(2)} s`, 6, ch - 7);
+    g.restore();
+  });
+  return c.toDataURL('image/png');
+};
+window.NAMES = Object.keys(ACTIONS); window.READY = true;
+</script>
