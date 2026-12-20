@@ -13,5 +13,8 @@ import drag_person from './drag_person.js';
 import carry_person from './carry_person.js';
 import handshake from './handshake.js';
 import talk from './talk.js';
+import climb_ladder from './climb_ladder.js';
+import turn_crank from './turn_crank.js';
+import recoil from './recoil.js';
 
-export const ACTIONS = Object.fromEntries([swing_maul, shovel_dig, fall, get_up, kneel, crouch, hand_over, point, roll_barrel, pump_lever, drag_person, carry_person, handshake, talk].map((a) => [a.name, a]));
+export const ACTIONS = Object.fromEntries([swing_maul, shovel_dig, fall, get_up, kneel, crouch, hand_over, point, roll_barrel, pump_lever, drag_person, carry_person, handshake, talk, climb_ladder, turn_crank, recoil].map((a) => [a.name, a]));

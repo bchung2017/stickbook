@@ -241,5 +241,78 @@
    "seed": "varies one talker from another (default 0)",
    "amount": "how animated, 0 to 1 (default 1)"
   }
+ },
+ {
+  "name": "climb_ladder",
+  "status": "unreviewed",
+  "description": "Climbing a leaning ladder, facing it, one limb at a time so three are always on the ladder: feet on the rungs, hands on the rails. About one rung a second.",
+  "source": "new, contact-first: feet placed on rungs and hands on the rails, the body follows",
+  "reference": {
+   "query": "person climbing ladder side view",
+   "from": "text only: OSHA, ANSI/ALI and Nationwide ladder guidance; image sources refused the requests, so no pictures were seen",
+   "shows": [
+    "face the ladder, body near the middle of the rungs",
+    "three points of contact at all times: move one hand or one foot, never two together",
+    "ladder set at about 75 degrees (1 out for every 4 up)"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 4,
+  "loop": false,
+  "props": [
+   "ladder",
+   "wall"
+  ],
+  "params": {
+   "rungs": "how many rungs the ladder has (default 11)",
+   "wall": "draw the wall it leans on (default true)"
+  }
+ },
+ {
+  "name": "turn_crank",
+  "status": "unreviewed",
+  "description": "Both hands on the handle of a hand crank, turning it over the top and away, the body rocking with it. One turn every 1.6 s.",
+  "source": "new: hands held on the handle, the body follows",
+  "reference": {
+   "query": "man turning hand crank windlass side view",
+   "from": "text only: Washington State L&I study of occupational cranking (Lin, 2018) and winch descriptions; image sources refused the requests, so no pictures were seen",
+   "shows": [
+    "stand so the crank turns in line with the body (sagittal), which lets the whole body work it",
+    "firm grip on the handle throughout: it is under load",
+    "a windlass is a horizontal drum on a frame, turned by a crank at its end"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 1.6,
+  "loop": true,
+  "props": [
+   "windlass"
+  ],
+  "params": {
+   "load": "draw a rope winding onto the drum (default true)"
+  }
+ },
+ {
+  "name": "recoil",
+  "status": "unreviewed",
+  "description": "Flinching back from heat or a blast in front: forearms up across the face, head ducked, knees bent, then two steps back, still covered.",
+  "source": "new",
+  "reference": {
+   "query": "person recoiling shielding face side view",
+   "from": "text only, and thin: pose-reference listings for defensive poses (raised arms, crouch); the search found no side view of this, and image sources refused the requests",
+   "shows": [
+    "arms raised in front of the face",
+    "body crouched and drawn back from the threat"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 0.9,
+  "loop": false,
+  "hold": "covered",
+  "props": [],
+  "params": {}
  }
 ]

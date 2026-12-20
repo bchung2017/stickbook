@@ -41,6 +41,9 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 | `drag_person` | approved | new, contact-solved | Two men take a prone man by the hands and drag him |
 | `handshake` | approved | new, contact-solved | Two standing men shake hands |
 | `talk` | unreviewed | film: talk() | Standing and talking |
+| `climb_ladder` | unreviewed | new, contact-solved | Climbing a leaning ladder, one limb at a time |
+| `turn_crank` | unreviewed | new, hands held on the handle | Turning a hand crank on a windlass, loops |
+| `recoil` | unreviewed | new | Flinching back from heat or a blast, forearms over the face |
 
 Not here yet: climbing a ladder, turning a crank, recoiling with the face shielded.
 
