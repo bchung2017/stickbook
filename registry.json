@@ -1,7 +1,7 @@
 [
  {
   "name": "swing_maul",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Two-handed overhead swing of a long tool onto a target out in front: hands from above the head down to hip height, arms straightening; with the stake, every blow drives it further in.",
   "source": "new: stance and stake from rouse_2d.js rush, the swing redrawn from references",
   "reference": {

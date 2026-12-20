@@ -27,7 +27,7 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 
 | Action | Status | From | What it is |
 |---|---|---|---|
-| `swing_maul` | unreviewed | new, from references | Two-handed overhead swing onto a stake: hands from above the head down to hip height |
+| `swing_maul` | approved | new, from references | Two-handed overhead swing onto a stake: hands from above the head down to hip height |
 | `shovel_dig` | approved | film: stoker, bury | Dig at the feet and throw |
 | `fall` | approved | film: falls | Running figure pitches onto its face |
 | `get_up` | approved | film: falls | Prone, through one knee, to standing |

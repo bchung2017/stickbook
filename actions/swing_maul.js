@@ -27,7 +27,7 @@ const STAKE = swing(0, 0.34).head[0];   // the stake stands where the head comes
 export default {
   name: 'swing_maul',
   description: 'Two-handed overhead swing of a long tool onto a target out in front: hands from above the head down to hip height, arms straightening; with the stake, every blow drives it further in.',
-  status: 'unreviewed', source: 'new: stance and stake from rouse_2d.js rush, the swing redrawn from references',
+  status: 'approved', source: 'new: stance and stake from rouse_2d.js rush, the swing redrawn from references',
   reference: { query: 'sledgehammer swing side view', from: 'four side views supplied by the operator: a silhouette mid-swing, a man with the hammer overhead, two men driving stakes',
     shows: ['blow: hands at hip height under the shoulders, arms nearly straight, handle almost level, head out in front', 'top: hands just above the head, close together, elbows bent, hammer head up and behind', 'feet apart, front knee bent, body leaning into the blow'] }, film: { x: 640, H: 420 }, faces: 'right', actors: 1, duration: T, loop: true,
   props: ['maul', 'stake'], params: { stake: 'draw the stake and the chips off it (default true)' }, window: [440, 600],
