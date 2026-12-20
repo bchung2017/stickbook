@@ -10,7 +10,7 @@ const COVER = { yaw: 78, lean: -16, curl: 22, armR: [104, 12, 118], armL: [82, 1
 export default {
   name: 'recoil',
   description: 'Flinching back from heat or a blast in front: forearms up across the face, head ducked, knees bent, then two steps back, still covered.',
-  status: 'unreviewed', source: 'new', film: { x: X, H }, faces: 'right', actors: 1, duration: END, loop: false, hold: 'covered',
+  status: 'approved', source: 'new', film: { x: X, H }, faces: 'right', actors: 1, duration: END, loop: false, hold: 'covered',
   reference: { query: 'person recoiling shielding face side view', from: 'text only, and thin: pose-reference listings for defensive poses (raised arms, crouch); the search found no side view of this, and image sources refused the requests',
     shows: ['arms raised in front of the face', 'body crouched and drawn back from the threat'] },
   props: [], params: {}, window: [300, 480], samples: [0, 0.1, 0.18, 0.3, 0.44, 0.6, 0.74, 0.9], contactFrom: 0, contactTo: END,

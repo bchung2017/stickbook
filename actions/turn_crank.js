@@ -9,7 +9,7 @@ const H = 420, X = 560, AXLE = [X + 0.32 * H, GY - 0.56 * H], R = 0.13 * H, TURN
 export default {
   name: 'turn_crank',
   description: 'Both hands on the handle of a hand crank, turning it over the top and away, the body rocking with it. One turn every 1.6 s.',
-  status: 'unreviewed', source: 'new: hands held on the handle, the body follows', film: { x: X, H }, faces: 'right', actors: 1, duration: TURN, loop: true,
+  status: 'approved', source: 'new: hands held on the handle, the body follows', film: { x: X, H }, faces: 'right', actors: 1, duration: TURN, loop: true,
   reference: { query: 'man turning hand crank windlass side view', from: 'text only: Washington State L&I study of occupational cranking (Lin, 2018) and winch descriptions; image sources refused the requests, so no pictures were seen',
     shows: ['stand so the crank turns in line with the body (sagittal), which lets the whole body work it', 'firm grip on the handle throughout: it is under load', 'a windlass is a horizontal drum on a frame, turned by a crank at its end'] },
   props: ['windlass'], params: { load: 'draw a rope winding onto the drum (default true)' }, window: [400, 520], contactFrom: 0, contactTo: 3.2,

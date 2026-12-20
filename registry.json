@@ -244,7 +244,7 @@
  },
  {
   "name": "climb_ladder",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Climbing a leaning ladder, facing it, one limb at a time so three are always on the ladder: feet on the rungs, hands on the rails. About one rung a second.",
   "source": "new, contact-first: feet placed on rungs and hands on the rails, the body follows",
   "reference": {
@@ -271,7 +271,7 @@
  },
  {
   "name": "turn_crank",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Both hands on the handle of a hand crank, turning it over the top and away, the body rocking with it. One turn every 1.6 s.",
   "source": "new: hands held on the handle, the body follows",
   "reference": {
@@ -296,7 +296,7 @@
  },
  {
   "name": "recoil",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Flinching back from heat or a blast in front: forearms up across the face, head ducked, knees bent, then two steps back, still covered.",
   "source": "new",
   "reference": {
