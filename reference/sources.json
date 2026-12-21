@@ -1,0 +1,60 @@
+{
+  "queries": [
+    "{action} side view",
+    "{action} side view photo",
+    "person {action} from the side"
+  ],
+  "sources": [
+    {
+      "name": "brave_api",
+      "kind": "api",
+      "url": "https://api.search.brave.com/res/v1/images/search?count=24&q={q}",
+      "thumbs": "results.*.thumbnail.src",
+      "state": "untried",
+      "note": "2026-12-21: reachable, HTTP 422 without a key; needs one saved on the environment for api.search.brave.com (header X-Subscription-Token)"
+    },
+    {
+      "name": "bing",
+      "kind": "page",
+      "url": "https://www.bing.com/images/search?q={q}",
+      "state": "junk",
+      "note": "2026-12-21: answers a headless browser with unrelated pictures (portraits, a dog, eardrums)"
+    },
+    {
+      "name": "duckduckgo",
+      "kind": "page",
+      "url": "https://duckduckgo.com/?iax=images&ia=images&q={q}",
+      "state": "failing",
+      "note": "2026-12-20: 'Unexpected error' page"
+    },
+    {
+      "name": "google",
+      "kind": "page",
+      "url": "https://www.google.com/search?tbm=isch&q={q}",
+      "state": "failing",
+      "note": "2026-12-20: page loads with no images"
+    },
+    {
+      "name": "brave_page",
+      "kind": "page",
+      "url": "https://search.brave.com/images?q={q}",
+      "state": "failing",
+      "note": "2026-12-20: HTTP 429"
+    },
+    {
+      "name": "yahoo",
+      "kind": "page",
+      "url": "https://images.search.yahoo.com/search/images?p={q}",
+      "state": "failing",
+      "note": "2026-12-20: HTTP 500"
+    },
+    {
+      "name": "wikimedia_api",
+      "kind": "api",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url&iiurlwidth=320&gsrsearch={q}",
+      "thumbs": "query.pages.*.imageinfo.0.thumburl",
+      "state": "failing",
+      "note": "2026-12-20: HTTP 429 without a key"
+    }
+  ]
+}
