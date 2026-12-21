@@ -40,7 +40,7 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 | `carry_person` | approved | film: carried | Two men carry a third and lay him down |
 | `drag_person` | approved | new, contact-solved | Two men take a prone man by the hands and drag him |
 | `handshake` | approved | new, contact-solved | Two standing men shake hands |
-| `talk` | unreviewed | film: talk() | Standing and talking |
+| `talk` | approved | film: talk() | Standing and talking |
 | `climb_ladder` | approved | new, contact-solved | Climbing a leaning ladder at arm's length, one limb at a time |
 | `turn_crank` | approved | new, hands held on the handle | Turning a hand crank on a windlass, loops |
 | `recoil` | approved | new | Flinching back from heat or a blast: one arm out, the other over the eyes |

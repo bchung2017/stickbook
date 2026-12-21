@@ -229,7 +229,7 @@
  },
  {
   "name": "talk",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Standing and talking: the hands come up and go down, the body shifts a little. Never repeats exactly.",
   "source": "rouse_2d.js: talk()",
   "faces": "right",
