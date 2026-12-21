@@ -17,6 +17,10 @@ fs.writeFileSync(path.join(root, 'registry.json'), JSON.stringify(Object.values(
 for (const a of Object.values(ACTIONS)) if (a.status !== 'approved' && a.source.startsWith('new') && !a.reference?.shows?.length) {
   console.error(`${a.name}: a new action needs a reference (search "<action> side view", note what the pictures show)`); process.exitCode = 1;
 }
+// ...and the pictures themselves must be in the repo: text about an action is not a reference.
+for (const a of Object.values(ACTIONS)) if (a.status !== 'approved' && a.source.startsWith('new') && !(fs.existsSync(path.join(root, "references", a.name)) && fs.readdirSync(path.join(root, "references", a.name)).some((f) => /\.(png|jpe?g)$/.test(f)))) {
+  console.error(`${a.name}: no pictures in references/${a.name}/ (run reference/lookup.mjs, or ask the operator for pictures)`); process.exitCode = 1;
+}
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' };
 const server = http.createServer((req, res) => {
   const file = path.join(root, path.normalize(new URL(req.url, 'http://x').pathname));

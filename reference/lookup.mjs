@@ -1,5 +1,5 @@
 // Fetch a grid of pictures for an action, to look at before drawing it.
-//   node reference/lookup.mjs climb_ladder "climbing a ladder"      try sources until one returns a grid
+//   xvfb-run -a node reference/lookup.mjs climb_ladder "climbing a ladder"      try sources until one returns a grid
 //   node reference/lookup.mjs --mark bing good|junk|failing "why"   record what a source's grid was worth
 // Sources and query wordings live in sources.json and are tried in order of state: good, untried, junk, failing.
 // Every run writes what happened back to that file, so a source that stops working drops down by itself and a new
@@ -16,7 +16,8 @@ if (args[0] === '--mark') {
 const [name, action] = args, dir = `${here}../references/${name}`, RANK = ['good', 'untried', 'junk', 'failing'];
 const pick = (o, path) => path.split('.').reduce((list, k) => list.flatMap((v) => v == null ? [] : k === '*' ? Object.values(v) : [v[k]]), [o]).filter(Boolean);
 const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1500, height: 1100 } });
+// Headed: headless browsers get refused or fed junk. Run under xvfb-run.
+const browser = await chromium.launch({ headless: false }), page = await browser.newPage({ viewport: { width: 1500, height: 1100 } });
 fs.mkdirSync(dir, { recursive: true });
 let got = null;
 for (const s of [...cfg.sources].sort((a, b) => RANK.indexOf(a.state) - RANK.indexOf(b.state))) {
@@ -31,7 +32,7 @@ for (const s of [...cfg.sources].sort((a, b) => RANK.indexOf(a.state) - RANK.ind
     } else {
       const r = await page.goto(url, { timeout: 25000, waitUntil: 'domcontentloaded' });
       if (!r.ok()) throw new Error('HTTP ' + r.status());
-      await page.waitForTimeout(4000); count = await page.locator('img').count();
+      await page.waitForTimeout(5000); count = await page.locator('img').count();
     }
     if (count < 6) throw new Error(`only ${count} pictures`);
     await page.screenshot({ path: out });

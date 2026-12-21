@@ -2,7 +2,7 @@
 
 Before a new action is drawn, look at pictures of it from the side. `lookup.mjs` fetches a grid of them:
 
-    NODE_PATH=$(npm root -g) node reference/lookup.mjs climb_ladder "climbing a ladder"
+    NODE_PATH=$(npm root -g) xvfb-run -a node reference/lookup.mjs climb_ladder "climbing a ladder"
     node reference/lookup.mjs --mark bing junk "why"
 
 It writes `references/<action>/<source>.png` and `source.json` (source, query, date). Commit both with the action.
@@ -17,21 +17,23 @@ new wording is one more entry in the file.
 
 ## What was found (2026-12-21, cloud session, no key)
 
-Nothing works yet. A grid has to come from a keyed API.
+A headed browser on Brave's image page works. Run the lookup under `xvfb-run -a`.
 
-| Source | Result |
-|---|---|
-| Bing images page | Loads, but answers a headless browser with unrelated pictures (portraits, a dog, eardrums) |
-| DuckDuckGo images page | "Unexpected error" page |
-| Google images page | Loads with no images |
-| Brave images page | HTTP 429 |
-| Yahoo images page | HTTP 500 |
-| Wikimedia Commons API | HTTP 429 |
-| Openverse API | HTTP 429 |
-| Brave Search API | Reachable; HTTP 422 without a key. Untested with one |
-| Session's own web search | Text and links only, no pictures |
+| Source | Headless | Headed |
+|---|---|---|
+| Brave images page | HTTP 429 | Clean grid of relevant pictures |
+| DuckDuckGo images page | Error page | Results load, but a bot challenge covers them |
+| Google images page | No images | No images |
+| Bing images page | Unrelated pictures (portraits, a dog, eardrums) | Not looked at |
+| Yahoo images page | HTTP 500 | Not tried |
+| Wikimedia Commons API, Openverse API | HTTP 429 | n/a |
+| Brave Search API | HTTP 422 without a key | n/a; costs credits, not needed |
 
-Not allowed: making the headless browser pass for a person's (changed user agent, hidden automation flags).
+Not allowed: changing the user agent or hiding automation flags, or solving a bot challenge.
 
-Until a source is `good`, a new action needs pictures from the operator, and its `reference.from` must say what was
+Wording matters more than the source: "man turning a hand crank winch" returned product shots, "man winding well
+windlass crank handle bucket" returned people and engravings. Name the scene, not just the verb, and retry with another
+wording before settling for a weak grid.
+
+If every source fails, a new action needs pictures from the operator, and its `reference.from` must say what was
 actually seen.

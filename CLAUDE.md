@@ -17,4 +17,4 @@ Rules set by the operator:
 - Actions lifted from the film keep their code unchanged; say so in `source`. New ones say `new`.
 - The introduction sequence in `intro/sequence.js` is approved; change its beats only with a new review.
 
-- Reference pictures come from `reference/lookup.mjs`; `reference/README.md` records which sources work. Text about an action is not a reference. If no source returns a usable grid, ask the operator for pictures before drawing; don't put a text-only action up for approval.
+- Reference pictures come from `reference/lookup.mjs` (headed browser, `xvfb-run -a`) and are committed to `references/<action>/`; `reference/README.md` records which sources and wordings work. Text about an action is not a reference: preview fails a new action with no pictures. Look at the grid before drawing and again against the finished strip. If no source returns a usable grid, ask the operator for pictures.

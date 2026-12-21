@@ -245,32 +245,30 @@
  {
   "name": "climb_ladder",
   "status": "unreviewed",
-  "issues": [
-   "ladder is drawn as one line and reads as a rope",
-   "knees cross the ladder",
-   "drawn from text, no side-view picture seen"
-  ],
-  "description": "Climbing a leaning ladder, facing it, one limb at a time so three are always on the ladder: feet on the rungs, hands on the rails. About one rung a second.",
+  "description": "Climbing a leaning ladder at arm's length, one limb at a time: feet on the rungs, hands on the rails. A little under one rung a second.",
   "source": "new, contact-first: feet placed on rungs and hands on the rails, the body follows",
   "reference": {
-   "query": "person climbing ladder side view",
-   "from": "text only: OSHA, ANSI/ALI and Nationwide ladder guidance; image sources refused the requests, so no pictures were seen",
+   "query": "climbing a ladder side view",
+   "from": "references/climb_ladder/brave_page.png (image search grid, 2026-12-21)",
    "shows": [
-    "face the ladder, body near the middle of the rungs",
-    "three points of contact at all times: move one hand or one foot, never two together",
-    "ladder set at about 75 degrees (1 out for every 4 up)"
+    "the ladder reads as two rails with rungs between them, never one line",
+    "the climber is wholly on his own side of the ladder; nothing of him crosses it",
+    "arms reach forward nearly straight to the rails at shoulder to head height, so the chest is an arm's length off the ladder",
+    "trunk roughly parallel to the ladder, hips out",
+    "one leg nearly straight on a lower rung, the other knee bent to about a right angle on a rung one or two higher",
+    "ladder at roughly 70 to 75 degrees"
    ]
   },
   "faces": "right",
   "actors": 1,
-  "duration": 4,
+  "duration": 4.8,
   "loop": false,
   "props": [
    "ladder",
    "wall"
   ],
   "params": {
-   "rungs": "how many rungs the ladder has (default 11)",
+   "rungs": "how many rungs the ladder has (default 13)",
    "wall": "draw the wall it leans on (default true)"
   }
  },
@@ -280,12 +278,12 @@
   "description": "Both hands on the handle of a hand crank, turning it over the top and away, the body rocking with it. One turn every 1.6 s.",
   "source": "new: hands held on the handle, the body follows",
   "reference": {
-   "query": "man turning hand crank windlass side view",
-   "from": "text only: Washington State L&I study of occupational cranking (Lin, 2018) and winch descriptions; image sources refused the requests, so no pictures were seen",
+   "query": "man winding well windlass crank handle bucket side view",
+   "from": "references/turn_crank/brave_page.png (image search grid, 2026-12-21) and a Washington State L&I study of occupational cranking (Lin, 2018)",
    "shows": [
-    "stand so the crank turns in line with the body (sagittal), which lets the whole body work it",
-    "firm grip on the handle throughout: it is under load",
-    "a windlass is a horizontal drum on a frame, turned by a crank at its end"
+    "a windlass is a drum on a frame with the crank at one end, the axle at waist to chest height",
+    "the worker stands at the crank end, close to the frame",
+    "the grid shows the machine clearly but few people mid-turn, so the rocking of the body rests on the study, not on pictures"
    ]
   },
   "faces": "right",
@@ -301,15 +299,16 @@
  },
  {
   "name": "recoil",
-  "status": "approved",
-  "description": "Flinching back from heat or a blast in front: forearms up across the face, head ducked, knees bent, then two steps back, still covered.",
+  "status": "unreviewed",
+  "description": "Flinching back from heat or a blast in front: one arm thrown out towards it and the other forearm over the eyes, knees bent, then two steps back, still covered.",
   "source": "new",
   "reference": {
-   "query": "person recoiling shielding face side view",
-   "from": "text only, and thin: pose-reference listings for defensive poses (raised arms, crouch); the search found no side view of this, and image sources refused the requests",
+   "query": "person recoiling shielding face from heat side view",
+   "from": "references/recoil/brave_page.png (image search grid, 2026-12-21)",
    "shows": [
-    "arms raised in front of the face",
-    "body crouched and drawn back from the threat"
+    "one arm thrown out straight towards the threat, hand open",
+    "the other forearm across the eyes",
+    "head and trunk drawn back and away from it"
    ]
   },
   "faces": "right",

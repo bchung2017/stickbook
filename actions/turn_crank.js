@@ -10,8 +10,8 @@ export default {
   name: 'turn_crank',
   description: 'Both hands on the handle of a hand crank, turning it over the top and away, the body rocking with it. One turn every 1.6 s.',
   status: 'approved', source: 'new: hands held on the handle, the body follows', film: { x: X, H }, faces: 'right', actors: 1, duration: TURN, loop: true,
-  reference: { query: 'man turning hand crank windlass side view', from: 'text only: Washington State L&I study of occupational cranking (Lin, 2018) and winch descriptions; image sources refused the requests, so no pictures were seen',
-    shows: ['stand so the crank turns in line with the body (sagittal), which lets the whole body work it', 'firm grip on the handle throughout: it is under load', 'a windlass is a horizontal drum on a frame, turned by a crank at its end'] },
+  reference: { query: 'man winding well windlass crank handle bucket side view', from: 'references/turn_crank/brave_page.png (image search grid, 2026-12-21) and a Washington State L&I study of occupational cranking (Lin, 2018)',
+    shows: ['a windlass is a drum on a frame with the crank at one end, the axle at waist to chest height', 'the worker stands at the crank end, close to the frame', 'the grid shows the machine clearly but few people mid-turn, so the rocking of the body rests on the study, not on pictures'] },
   props: ['windlass'], params: { load: 'draw a rope winding onto the drum (default true)' }, window: [400, 520], contactFrom: 0, contactTo: 3.2,
   draw(g, t, { looks, load = true }) {
     const th = TAU * (0.25 - t / TURN), handle = [AXLE[0] + R * Math.cos(th), AXLE[1] - R * Math.sin(th)];
