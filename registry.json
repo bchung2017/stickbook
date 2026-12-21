@@ -244,7 +244,7 @@
  },
  {
   "name": "climb_ladder",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Climbing a leaning ladder at arm's length, one limb at a time: feet on the rungs, hands on the rails. A little under one rung a second.",
   "source": "new, contact-first: feet placed on rungs and hands on the rails, the body follows",
   "reference": {
@@ -299,7 +299,7 @@
  },
  {
   "name": "recoil",
-  "status": "unreviewed",
+  "status": "approved",
   "description": "Flinching back from heat or a blast in front: one arm thrown out towards it and the other forearm over the eyes, knees bent, then two steps back, still covered.",
   "source": "new",
   "reference": {

@@ -10,7 +10,7 @@ const COVER = { yaw: 78, lean: -16, curl: 14, armR: [88, 10, 22], armL: [112, 14
 export default {
   name: 'recoil',
   description: 'Flinching back from heat or a blast in front: one arm thrown out towards it and the other forearm over the eyes, knees bent, then two steps back, still covered.',
-  status: 'unreviewed', source: 'new', film: { x: X, H }, faces: 'right', actors: 1, duration: END, loop: false, hold: 'covered',
+  status: 'approved', source: 'new', film: { x: X, H }, faces: 'right', actors: 1, duration: END, loop: false, hold: 'covered',
   reference: { query: 'person recoiling shielding face from heat side view', from: 'references/recoil/brave_page.png (image search grid, 2026-12-21)',
     shows: ['one arm thrown out straight towards the threat, hand open', 'the other forearm across the eyes', 'head and trunk drawn back and away from it'] },
   props: [], params: {}, window: [300, 480], samples: [0, 0.1, 0.18, 0.3, 0.44, 0.6, 0.74, 0.9], contactFrom: 0, contactTo: END,

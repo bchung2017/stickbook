@@ -25,7 +25,7 @@ function limb(name, t) {
 export default {
   name: 'climb_ladder',
   description: 'Climbing a leaning ladder at arm\'s length, one limb at a time: feet on the rungs, hands on the rails. A little under one rung a second.',
-  status: 'unreviewed', source: 'new, contact-first: feet placed on rungs and hands on the rails, the body follows', film: { x: 560, H }, faces: 'right', actors: 1, duration: 4.8, loop: false,
+  status: 'approved', source: 'new, contact-first: feet placed on rungs and hands on the rails, the body follows', film: { x: 560, H }, faces: 'right', actors: 1, duration: 4.8, loop: false,
   reference: { query: 'climbing a ladder side view', from: 'references/climb_ladder/brave_page.png (image search grid, 2026-12-21)',
     shows: ['the ladder reads as two rails with rungs between them, never one line', 'the climber is wholly on his own side of the ladder; nothing of him crosses it',
       'arms reach forward nearly straight to the rails at shoulder to head height, so the chest is an arm\'s length off the ladder', 'trunk roughly parallel to the ladder, hips out',
