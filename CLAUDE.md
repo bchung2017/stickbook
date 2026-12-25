@@ -16,5 +16,7 @@ Rules set by the operator:
 - Only the operator sets `status: 'approved'`. Changing an approved action puts it back to `unreviewed`.
 - Actions lifted from the film keep their code unchanged; say so in `source`. New ones say `new`.
 - The introduction sequence in `intro/sequence.js` is approved; change its beats only with a new review.
+- Merge to main after every commit (deploy skill, `DEPLOY_VERIFY="npm run preview"`). Don't let finished work sit on
+  a feature branch.
 
 - Reference pictures come from `reference/lookup.mjs` (headed browser, `xvfb-run -a`) and are committed to `references/<action>/`; `reference/README.md` records which sources and wordings work. Text about an action is not a reference: preview fails a new action with no pictures. Look at the grid before drawing and again against the finished strip. If no source returns a usable grid, ask the operator for pictures.
