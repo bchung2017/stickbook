@@ -16,5 +16,10 @@ import talk from './talk.js';
 import climb_ladder from './climb_ladder.js';
 import turn_crank from './turn_crank.js';
 import recoil from './recoil.js';
+import hands_on_hips from './hands_on_hips.js';
+import laugh from './laugh.js';
+import wave_off from './wave_off.js';
+import press_point from './press_point.js';
+import hold_back from './hold_back.js';
 
-export const ACTIONS = Object.fromEntries([swing_maul, shovel_dig, fall, get_up, kneel, crouch, hand_over, point, roll_barrel, pump_lever, drag_person, carry_person, handshake, talk, climb_ladder, turn_crank, recoil].map((a) => [a.name, a]));
+export const ACTIONS = Object.fromEntries([swing_maul, shovel_dig, fall, get_up, kneel, crouch, hand_over, point, roll_barrel, pump_lever, drag_person, carry_person, handshake, talk, climb_ladder, turn_crank, recoil, hands_on_hips, laugh, wave_off, press_point, hold_back].map((a) => [a.name, a]));

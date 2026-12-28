@@ -318,5 +318,110 @@
   "hold": "covered",
   "props": [],
   "params": {}
+ },
+ {
+  "name": "hands_on_hips",
+  "status": "unreviewed",
+  "description": "Standing with both hands on the hips, elbows out, chest out and chin up, rocking a little on the heels. Three-quarters to the viewer.",
+  "source": "new: src/gestures.js akimbo()",
+  "reference": {
+   "query": "man standing hands on hips arms akimbo full body side view",
+   "from": "references/hands_on_hips/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "both hands on the hip bones at the waist, thumbs back, the elbows pointing straight out to the sides",
+    "feet about shoulder width apart, the weight even",
+    "chest lifted and the trunk upright or a little back; seen from the side the elbow sits behind the back"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 4,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "laugh",
+  "status": "unreviewed",
+  "description": "Laughing at someone: head thrown back and shaking, trunk arched away, one hand on the belly and the other on the hip, bouncing on the knees. Comes in bursts.",
+  "source": "new: src/gestures.js laugh()",
+  "reference": {
+   "query": "man laughing head thrown back standing full body side view",
+   "from": "references/laugh/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "the head goes right back, face to the sky, the throat exposed",
+    "the trunk arches back from the hips and the shoulders ride up",
+    "the hands come to the chest or belly in the full-body pictures"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 2.4,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "wave_off",
+  "status": "unreviewed",
+  "description": "Waving someone off: weight back, chin up, the far hand on the hip, the near elbow low and the forearm flicked out at him from it, twice, then let fall back. One pair of flicks every 1.1 s.",
+  "source": "new: src/gestures.js waveOff()",
+  "reference": {
+   "query": "man dismissive hand wave gesture shooing away standing side view",
+   "from": "references/wave_off/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "one arm out towards the other person at about shoulder height, the hand open and turned back at the wrist",
+    "the head and trunk drawn back and away from that hand, chin lifted",
+    "the other hand idle at the body; in the haughty examples the mouth is shut and the eyes half closed"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 1.1,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "press_point",
+  "status": "unreviewed",
+  "description": "Pressing a point on someone who is not listening: leaning in on the front foot, one hand held up, the other beating out each word close to the body; every 2.6 s he checks himself, straightens, and starts again.",
+  "source": "new: src/gestures.js pressPoint()",
+  "reference": {
+   "query": "man explaining urgently leaning forward gesturing with hand insisting argument standing side view",
+   "from": "references/press_point/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "seen from the side the upper arm stays near the body and the forearm comes out at waist to chest height, the palm open and turned up",
+    "the weight is forward, on the front foot, the head ahead of the hips",
+    "the gestures are small and in front of the chest, not flung wide"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 2.6,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "hold_back",
+  "status": "unreviewed",
+  "description": "Holding it in: stood square and rigid, arms straight down a little away from the body, fists shut and shaking, chin down, one slow breath.",
+  "source": "new: src/gestures.js holdBack()",
+  "reference": {
+   "query": "man standing clenched fists at sides restraining anger full body side view",
+   "from": "references/hold_back/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "the arms hang straight, held a little away from the body, the fists shut",
+    "the shoulders are set and slightly raised, the trunk rigid and a touch forward",
+    "the chin is down and the feet are planted a little apart"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 2.2,
+  "loop": true,
+  "props": [],
+  "params": {}
  }
 ]

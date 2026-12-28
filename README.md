@@ -60,6 +60,20 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 | `climb_ladder` | approved | new, contact-solved | Climbing a leaning ladder at arm's length, one limb at a time |
 | `turn_crank` | approved | new, hands held on the handle | Turning a hand crank on a windlass, loops |
 | `recoil` | approved | new | Flinching back from heat or a blast: one arm out, the other over the eyes |
+| `hands_on_hips` | unreviewed | new: gesture | Both hands on the hips, elbows out, chin up, rocking on the heels |
+| `laugh` | unreviewed | new: gesture | Laughing at someone: head thrown back, one hand on the belly, one on the hip, bouncing |
+| `wave_off` | unreviewed | new: gesture | Waving someone off: elbow low, forearm flicked out at him twice, the other hand on the hip |
+| `press_point` | unreviewed | new: gesture | Pressing a point on someone who is not listening: leaning in, one hand beating out the words, checking himself, starting again |
+| `hold_back` | unreviewed | new: gesture | Holding it in: rigid, arms straight and away from the body, fists shaking, one slow breath |
+
+## Body language (`src/gestures.js`)
+
+How a person carries himself while he stands, as poses over time: `akimbo(t)`, `laugh(t)`, `waveOff(t)`, `pressPoint(t)`,
+`holdBack(t)`. The five actions above each play one of them. They are poses, not drawings, so a scene can blend from one
+into the next with `mix()` from the kit (a man laughs, waves the other off, then stands with his hands on his hips).
+A hand that rests on the figure's own body (hip, belly) is solved to that point and measured like any other contact.
+An arm may carry a fourth number, `[flex, out, bend, foreOut]`, which swings the forearm sideways on its own: that is what
+lets a hand come back in to the hip while the elbow points out.
 
 ## Contact (`src/world.js`)
 

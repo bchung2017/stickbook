@@ -10,6 +10,8 @@ export const P = { head: 0.15, stroke: 0.062, torso: 0.31, thigh: 0.24, shin: 0.
 // look (optional): { skin, hair, hairStyle: 'short'|'bald', beard, mustache, glasses, hat: 'top'|'bowler'|'cap', hatColor,
 //   coat (torso and arms), shirt (shirt front at the chest), tie, trousers (legs and hips), shoes }
 // Unset clothing falls back to `color`.
+// An arm is [flex, out, bend] or [flex, out, bend, foreOut]: foreOut swings the forearm sideways on its own (negative: back in
+// towards the body, as for a hand on the hip); without it the forearm keeps the upper arm's `out`.
 // Placement: by default the lowest foot stands on the ground line y at x. With hipAt: [x, y] the hip goes there instead
 // (sitting, lying, falling). rot turns the whole figure about that point (degrees, clockwise on screen). measure: only
 // return the joint positions, draw nothing. Returns { head, hip, neck, handR, handL, footR, footL } in screen space.
@@ -39,7 +41,7 @@ export function stick(g, x, y, H, pose, color, { depth = 0.12, alpha = 1, look =
   }
   for (const [side, A] of [[1, pose.armR], [-1, pose.armL]]) {
     const s0 = shoulder(side), e = add(s0, dir(A[0] + side * tw, A[1] ?? 10, side), P.upper);
-    segs.push([[s0, e, add(e, dir(A[0] + side * tw + (A[2] ?? 0), A[1] ?? 10, side), P.fore)], coat, 'arm']);
+    segs.push([[s0, e, add(e, dir(A[0] + side * tw + (A[2] ?? 0), A[3] ?? A[1] ?? 10, side), P.fore)], coat, 'arm']);
   }
   const shirtTop = add(neckTop, fwd, 0.012), shirtBot = add(add(mid, up2, P.torso * 0.12), fwd, 0.012);
   // Plant the lowest foot on the ground line (unless the pose is airborne, given as air: height off the ground).

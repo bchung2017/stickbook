@@ -39,7 +39,7 @@
       "kind": "page",
       "url": "https://search.brave.com/images?q={q}",
       "state": "good",
-      "note": "2026-12-21: headed browser: clean grid of side views"
+      "note": "2026-12-28: five gesture grids (wave_off, laugh, hands_on_hips, press_point, hold_back) all showed the gesture"
     },
     {
       "name": "yahoo",
