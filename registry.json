@@ -423,5 +423,136 @@
   "loop": true,
   "props": [],
   "params": {}
+ },
+ {
+  "name": "enthuse",
+  "status": "unreviewed",
+  "description": "Explaining something he loves: chest open, head up, both arms opened wide with the palms up, gathered in and opened again, the knees dipping on each opening. No two openings are the same size.",
+  "source": "new: src/gestures.js enthuse()",
+  "reference": {
+   "query": "man explaining excitedly both hands open raised standing full body side view",
+   "from": "references/enthuse/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "both arms are opened away from the body, elbows clear of the ribs, forearms out and up, palms open and turned up",
+    "the hands sit between waist and shoulder height, wider than the shoulders at the widest",
+    "the chest is lifted and the head up; feet apart, weight even or forward"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 3.4,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "examine",
+  "status": "unreviewed",
+  "description": "Looking closely at a thing in the hand: it is brought up in front of the eyes, the head bows to it, the other hand comes up beside it and a finger runs along it; every 3.1 s he looks up from it and goes back in.",
+  "source": "new: src/gestures.js examine()",
+  "reference": {
+   "query": "man examining small object held in his hands looking closely standing side view",
+   "from": "references/examine/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "the thing is held up at eye level, a hand span in front of the face, not down at the waist",
+    "the head goes forward and down to it and the shoulders close in around it",
+    "the second hand comes up beside the first, holding a lens or touching the thing"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 3.1,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "count_off",
+  "status": "unreviewed",
+  "description": "Counting his points off: one hand held flat in front of the chest, the other coming down on it once for each point, three points, eyes on the hands; then he looks up, hands still, before the next three.",
+  "source": "new: src/gestures.js countOff()",
+  "reference": {
+   "query": "man counting on fingers listing points while explaining standing side view",
+   "from": "references/count_off/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "both hands are up in front of the chest, elbows bent near a right angle and close to the body",
+    "one hand is held still, fingers spread or palm up, and the index finger of the other touches its fingers one at a time",
+    "the eyes go down to the hands while counting and up, to the listener or in thought, between counts"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 2.6,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "wait_patiently",
+  "status": "unreviewed",
+  "description": "Waiting his turn: upright, weight even, the hands clasped low in front, a slow breath, a small nod now and then, the weight moved from one foot to the other every few seconds.",
+  "source": "new: src/gestures.js waitFor()",
+  "reference": {
+   "query": "man waiting patiently standing hands clasped in front full body side view",
+   "from": "references/wait_patiently/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "the hands are clasped low in front of the body, at or just below the belt, the arms hanging nearly straight",
+    "the body is upright, shoulders down, head level; feet together or a little apart, weight even",
+    "seen from the side both hands sit in front of the hips and the elbows stay by the ribs"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 5.6,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "ponder",
+  "status": "unreviewed",
+  "description": "Wondering at something in front of him: one forearm across the body, the other elbow propped over it and the hand at the chin, head on one side, weight on the back leg. A finger taps the chin; every 3.4 s the hand comes away and up with a thought, and goes back.",
+  "source": "new: src/gestures.js ponder()",
+  "reference": {
+   "query": "man thinking hand on chin arm across body standing full body side view",
+   "from": "references/ponder/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "one forearm lies across the body at the waist and the other elbow rests on that hand or wrist",
+    "the raised hand is at the chin or mouth, fist or finger and thumb, the head tilted a little to it",
+    "the weight sits on one leg, the trunk upright or a little back; the eyes go up or away, not at the hands"
+   ]
+  },
+  "faces": "right",
+  "actors": 1,
+  "duration": 3.4,
+  "loop": true,
+  "props": [],
+  "params": {}
+ },
+ {
+  "name": "converse",
+  "status": "unreviewed",
+  "description": "Two people talking in turn. Whoever has the ball speaks with his hands; the other stands easy and listens, with a nod when a point lands, and answers only when the speaker has finished. Four turns in 8 s.",
+  "source": "new: src/volley.js volley(), converse()",
+  "reference": {
+   "query": "two men talking standing one speaking gesturing the other listening full body side view",
+   "from": "references/converse/brave_page.png (image search grid, 2026-12-28)",
+   "shows": [
+    "they stand facing each other about an arm and a half apart",
+    "in almost every picture only one of the two is gesturing: his forearm is out at waist to chest height, palm open",
+    "the other's arms are down, in his pockets or held together, his head turned to the speaker",
+    "nobody gestures over the other: the hands of the one who listens stay low"
+   ]
+  },
+  "faces": "each other",
+  "actors": 2,
+  "looks": [
+   "the one who speaks first",
+   "the other"
+  ],
+  "duration": 8,
+  "loop": false,
+  "props": [],
+  "params": {}
  }
 ]

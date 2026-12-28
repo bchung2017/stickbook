@@ -65,15 +65,46 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 | `wave_off` | unreviewed | new: gesture | Waving someone off: elbow low, forearm flicked out at him twice, the other hand on the hip |
 | `press_point` | unreviewed | new: gesture | Pressing a point on someone who is not listening: leaning in, one hand beating out the words, checking himself, starting again |
 | `hold_back` | unreviewed | new: gesture | Holding it in: rigid, arms straight and away from the body, fists shaking, one slow breath |
+| `enthuse` | unreviewed | new: gesture | Explaining something he loves: arms thrown open wide, palms up, gathered in and opened again |
+| `examine` | unreviewed | new: gesture | Looking closely at a thing in the hand: held up before the eyes, head bowed to it, a finger run along it |
+| `count_off` | unreviewed | new: gesture | Counting points off: one hand held flat, the other coming down on it three times, then a look up |
+| `wait_patiently` | unreviewed | new: gesture | Waiting his turn: upright, hands clasped in front, a slow breath, a nod now and then |
+| `ponder` | unreviewed | new: gesture | Wondering: hand at the chin, the other forearm across the body, the hand coming away with a thought |
+| `converse` | unreviewed | new: volley | Two people talking in turn: one speaks with his hands, the other listens, then they change over |
 
 ## Body language (`src/gestures.js`)
 
-How a person carries himself while he stands, as poses over time: `akimbo(t)`, `laugh(t)`, `waveOff(t)`, `pressPoint(t)`,
-`holdBack(t)`. The five actions above each play one of them. They are poses, not drawings, so a scene can blend from one
+How a person carries himself while he stands, as poses over time. For the arrogant: `akimbo(t)`, `laugh(t)`, `waveOff(t)`.
+For the one who knows: `pressPoint(t)` and `holdBack(t)` when he is frustrated, and `enthuse(t)` (passion), `examine(t)`
+and `ponder(t)` (curiosity), `countOff(t)` (detail), `waitFor(t)` (patience) when he is not. For anyone: `listen(t)`.
+Each gesture action above plays one of them. They are poses, not drawings, so a scene can blend from one
 into the next with `mix()` from the kit (a man laughs, waves the other off, then stands with his hands on his hips).
 A hand that rests on the figure's own body (hip, belly) is solved to that point and measured like any other contact.
 An arm may carry a fourth number, `[flex, out, bend, foreOut]`, which swings the forearm sideways on its own: that is what
 lets a hand come back in to the hip while the elbow points out.
+
+## Conversation (`src/volley.js`)
+
+A conversation is a volley: the ball is in one court at a time (operator, 2026-12-28). Whoever has it speaks with his
+body; the other listens, nearly still, and answers only when it comes over. Two people gesturing at once is not a
+conversation.
+
+```js
+import { volley, converse, phrase } from './src/volley.js';
+
+// [who has the ball, until when (s), his gesture for that turn]; `from`: the first turn began before the cut.
+const V = volley([[0, 1.0, enthuse], [1, 2.7, laugh], [0, 5.0, countOff]], { from: -0.6 });
+const [a, b] = converse(t, V, [{ hear: (t) => waitFor(t) }, { hear: (t) => akimbo(t) }]);
+```
+
+- `volley()` works out who has the ball at `t`. A hand-over takes `pass` seconds (0.36): the one giving the ball up
+  finishes first, and the one taking it starts a moment later, so for an instant both are still.
+- `converse()` returns everyone's pose: the speaker's gesture, timed from the start of his own turn, and the others'
+  `hear` pose. How a person listens is part of his character: the arrogant listen with their hands on their hips, the
+  patient with their hands clasped.
+- `phrase(u, [[until, gesture], ...])` plays one person's gestures in order, each once from its own beginning. No
+  gesture is looped for a whole scene, and a person does not make the same gesture in scene after scene: a man who only
+  ever presses his point and shakes is a man with one feeling.
 
 ## Contact (`src/world.js`)
 

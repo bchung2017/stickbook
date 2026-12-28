@@ -16,6 +16,12 @@ Rules set by the operator:
 - Only the operator sets `status: 'approved'`. Changing an approved action puts it back to `unreviewed`.
 - Actions lifted from the film keep their code unchanged; say so in `source`. New ones say `new`.
 - The introduction sequence in `intro/sequence.js` is approved; change its beats only with a new review.
+- A conversation is a volley (operator, 2026-12-28: "Conversations are like a tennis ball. The ball is in their court or
+  yours."). Two people who talk go through `src/volley.js`: one has the ball and gestures, the other listens, then they
+  change over. Never two people gesturing at once.
+- No gesture is looped over and over (operator, 2026-12-28: the same frustrated shake, scene after scene, "reads as slop").
+  A turn or a scene is a `phrase()` of different gestures, each played once, and a person keeps his whole character: the
+  one who knows is frustrated, and also passionate, curious, patient and detail-minded, each shown as its own animation.
 - Merge to main after every commit (deploy skill, `DEPLOY_VERIFY="npm run preview"`). Don't let finished work sit on
   a feature branch.
 

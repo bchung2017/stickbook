@@ -21,5 +21,11 @@ import laugh from './laugh.js';
 import wave_off from './wave_off.js';
 import press_point from './press_point.js';
 import hold_back from './hold_back.js';
+import enthuse from './enthuse.js';
+import examine from './examine.js';
+import count_off from './count_off.js';
+import wait_patiently from './wait_patiently.js';
+import ponder from './ponder.js';
+import converse from './converse.js';
 
-export const ACTIONS = Object.fromEntries([swing_maul, shovel_dig, fall, get_up, kneel, crouch, hand_over, point, roll_barrel, pump_lever, drag_person, carry_person, handshake, talk, climb_ladder, turn_crank, recoil, hands_on_hips, laugh, wave_off, press_point, hold_back].map((a) => [a.name, a]));
+export const ACTIONS = Object.fromEntries([swing_maul, shovel_dig, fall, get_up, kneel, crouch, hand_over, point, roll_barrel, pump_lever, drag_person, carry_person, handshake, talk, climb_ladder, turn_crank, recoil, hands_on_hips, laugh, wave_off, press_point, hold_back, enthuse, examine, count_off, wait_patiently, ponder, converse].map((a) => [a.name, a]));
