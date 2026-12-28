@@ -6,7 +6,7 @@
 //   const [a, b] = converse(t, P, [{ say: explain, hear: listen }, { say: answer, hear: listen }]);
 //
 // A turn may carry its own gesture as a third entry, [who, until, say], so that a man does not say everything the same way.
-// say(u, n): the pose u seconds into his turn (turn number n). hear(t, n): the pose while he listens.
+// say(u, n): the pose u seconds into his turn (turn number n). hear(t, n): the pose while he listens to turn n.
 import { mix, smooth } from './kit.js';
 
 // pass: seconds a hand-over takes. The one giving up the ball finishes first; the one taking it starts a moment later.
@@ -24,11 +24,14 @@ export function volley(turns, { pass = 0.36, from = 0 } = {}) {
   // For one speaker: which of his turns is on (or nearest), how far into it, and how fully he has the ball.
   const of = (who, t) => {
     const mine = turns.map((x, n) => n).filter((n) => turns[n][0] === who);
-    if (!mine.length) return { n: -1, u: 0, k: 0 };
+    if (!mine.length) return { n: -1, u: 0, k: 0, heard: now(t) };
     let n = mine[0], best = -1;
     for (const m of mine) { const k = full(m, t); if (k > best + 1e-9) { best = k; n = m; } }
     if (best <= 0) n = mine.find((m) => turns[m][1] > t) ?? mine.at(-1);   // listening: his next turn, or his last
-    return { n, u: t - start(n), k: Math.max(0, best) };
+    // Whose turn he is listening to: the one in play, or, while he is taking the ball or giving it up, the one before or
+    // after his own, so that the way he listens never jumps at a hand-over.
+    const cur = now(t), heard = cur !== n ? cur : Math.min(last, Math.max(0, t < start(n) + pass ? n - 1 : n + 1));
+    return { n, u: t - start(n), k: Math.max(0, best), heard };
   };
   return { turns, start, now, of, who: (t) => turns[now(t)][0] };
 }
@@ -36,8 +39,8 @@ export function volley(turns, { pass = 0.36, from = 0 } = {}) {
 // The poses of everyone in a volley at t. parts[i] = { say, hear }.
 export function converse(t, V, parts) {
   return parts.map((part, who) => {
-    const { n, u, k } = V.of(who, t), say = (n >= 0 && V.turns[n][2]) || part.say;
-    return k <= 0 ? part.hear(t, V.now(t)) : k >= 1 ? say(u, n) : mix(part.hear(t, V.now(t)), say(u, n), k);
+    const { n, u, k, heard } = V.of(who, t), say = (n >= 0 && V.turns[n][2]) || part.say;
+    return k <= 0 ? part.hear(t, heard) : k >= 1 ? say(u, n) : mix(part.hear(t, heard), say(u, n), k);
   });
 }
 
