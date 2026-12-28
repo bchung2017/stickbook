@@ -364,7 +364,7 @@
  {
   "name": "wave_off",
   "status": "unreviewed",
-  "description": "Waving someone off: weight back, chin up, the far hand on the hip, the near elbow low and the forearm flicked out at him from it, twice, then let fall back. One pair of flicks every 1.1 s.",
+  "description": "Waving someone off: weight back, chin up, the far hand on the hip, the near hand drawn up by its shoulder and flicked out at him from the elbow, twice, then let fall back. One pair of flicks every 1.1 s.",
   "source": "new: src/gestures.js waveOff()",
   "reference": {
    "query": "man dismissive hand wave gesture shooing away standing side view",

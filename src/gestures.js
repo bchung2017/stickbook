@@ -45,14 +45,14 @@ export function laugh(t) {
   return onHips(reach(p, 'R', belly(p), 0, 0, 1), ['L']);
 }
 
-// Waving someone off: weight back, chin up, the far hand on the hip. The near elbow stays low by the ribs and the forearm
-// is flicked out at him from it, back of the hand first, twice, then held out a moment and let fall back: shoo, shoo.
-const DRAWN = [36, 14, 124], FLICKED = [48, 12, 44];
+// Waving someone off: weight back, chin up, the far hand on the hip. The near hand is drawn up by its own shoulder and
+// flicked out at him from the elbow, back of the hand first, twice, then held out a moment and let fall back: shoo, shoo.
+const DRAWN = [40, 14, 122], FLICKED = [62, 12, 30];
 export function waveOff(t) {
   const u = ((t % 1.1) + 1.1) % 1.1, sm = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const k = Math.max(sm((u - 0.06) / 0.12) - sm((u - 0.26) / 0.16), sm((u - 0.46) / 0.12) - sm((u - 0.8) / 0.26));   // out fast, back slower, twice
   const arm = DRAWN.map((v, i) => v + (FLICKED[i] - v) * k);
-  return onHips({ yaw: 62, lean: -9 - 2 * k, curl: -10 - 3 * k, legR: [7, 12, 3], legL: [-5, 12, 3], armR: arm, armL: [...HIP_ARM] }, ['L']);
+  return onHips({ yaw: 72, lean: -9 - 2 * k, curl: -10 - 3 * k, legR: [7, 12, 3], legL: [-5, 12, 3], armR: arm, armL: [...HIP_ARM] }, ['L']);
 }
 
 // Pressing a point on someone who is not listening: weight on the front foot, leaning in, the far hand held up with the
