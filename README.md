@@ -2,8 +2,24 @@
 
 A dictionary of stick-figure actions: each one written once, reviewed once from a strip of frames, then reused.
 
-The first twelve are lifted from the long Rouse film (`cs2-content-pipeline`, `three_studio/src/rouse_2d.js` and
-`stick2d.js`) with their scenery removed. The drawing and motion code is unchanged.
+The first twelve are lifted from the long Rouse film (the studio repo, `bchung2017/content-factory`:
+`production/src/rouse_2d.js`) with their scenery removed. The drawing and motion code is unchanged.
+
+## Where it is used
+
+The studio repo carries this one as a git submodule at `production/stickbook`, pinned to a commit. It is part of
+Production, one of the departments a story passes through there.
+
+- `python -m line actions` in the studio repo lists the approved actions from `registry.json`. Scripts name them in
+  their visual notes and scenes play them.
+- A scene plays an action with `act()` (`production/src/actions.js` for a film built from a script,
+  `production/src/rouse_2d.js` for the Rouse film). `act()` refuses an action that is not approved.
+- The studio's line runs unattended and never adds or changes an action. A motion with no entry is posed in the
+  film from `src/kit.js` and named in that session's closing message: those are the candidates for new entries here,
+  made by the rules below and reviewed by the operator.
+- After a change here is merged, the studio repo moves its pin:
+  `git -C production/stickbook fetch origin main && git -C production/stickbook checkout origin/main`, then commits
+  `production/stickbook`.
 
 ## Use
 
@@ -44,8 +60,6 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 | `climb_ladder` | approved | new, contact-solved | Climbing a leaning ladder at arm's length, one limb at a time |
 | `turn_crank` | approved | new, hands held on the handle | Turning a hand crank on a windlass, loops |
 | `recoil` | approved | new | Flinching back from heat or a blast: one arm out, the other over the eyes |
-
-Not here yet: climbing a ladder, turning a crank, recoiling with the face shielded.
 
 ## Contact (`src/world.js`)
 
