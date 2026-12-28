@@ -16,7 +16,10 @@ const LIE = { yaw: 90, lean: 0, legR: [0, 4, 0], legL: [0, 4, 0], armR: [8, 6, 6
 function mix(a, b, k) {
   const o = {};
   for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
-    const x = a[key] ?? b[key], y = b[key] ?? a[key];
+    let x = a[key] ?? b[key], y = b[key] ?? a[key];
+    // An arm with no forearm angle of its own has the upper arm's: say so before blending with one that has, or the
+    // forearm jumps when the blend ends.
+    if (Array.isArray(x) && Array.isArray(y) && x.length !== y.length && (key === 'armR' || key === 'armL')) { if (x.length === 3) x = [...x, x[1]]; if (y.length === 3) y = [...y, y[1]]; }
     o[key] = Array.isArray(x) ? x.map((v, i) => lerp(v, y[i] ?? v, k)) : typeof x === 'number' ? lerp(x, y, k) : (k < 0.5 ? x : y);
   }
   return o;
