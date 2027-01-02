@@ -185,7 +185,7 @@ paint(layer(-500, drawRoom), figureParts(g, { ...helper, z: -40 }).parts, hold.p
 ```
 
 - `near` is the arm on the viewer's side (his left when he faces right), `far` the other; `R` and `L` also work.
-- `grip` is by the edge: the hand behind, its outer half showing. Hands are round; no thumb is drawn. `touch` is on the front: the whole arm is in front. `fist` is
+- `grip` is by the edge: the hand behind, its outer half showing. Hands are round: no thumbs, no fingers (the rule is in `CLAUDE.md`, "Hands and fingers"). `touch` is on the front: the whole arm is in front. `fist` is
   closed round it, or an arm round it: in front.
 - Several figures can have hands on one thing: handing it over, two reading one page.
 - Arms are solved with `reach()`, and swung in across the body only where their own plane will not get there. `hold.figures`
