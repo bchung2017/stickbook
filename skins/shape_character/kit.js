@@ -6,7 +6,10 @@
 // shapeCharacter(def) makes a skin. def:
 //   bones, height       see src/skin.js
 //   rx, ry              the shape's half-width and half-height, in figure heights
-//   path(g, a, b)       the shape's outline around (0, 0), half-width a and half-height b, up is -y
+//   path(g, a, b, t)    the shape's outline around (0, 0), half-width a and half-height b, up is -y. t: how far it is
+//                       turned, 0 facing us to 1 in profile, for a shape whose outline is not the same from the side
+//                       (a heart from the side is a teardrop)
+//   depth               how thick it is front to back, as a fraction of its width (default 1): its width in profile
 //   body, shoe          fill colours (no shoe: feet in the body colour); slim: limb width against the standard (default 1)
 //   face                { y, gap, r, squash, shine, lashes, blush }: eye height on the shape (in ry, down is +), half-gap
 //                       (in rx), radius (in figure heights); blush: always, not only when shy
@@ -30,6 +33,8 @@ export function shapeCharacter(def) {
 }
 
 const turn = (pose) => { const yaw = (pose.yaw ?? 90) * Math.PI / 180; return { yaw, side: Math.sin(yaw), front: Math.cos(yaw) }; };
+// The shape's half-width as we see it: its own facing us, its depth in profile.
+const halfWidth = (c, H, side) => c.rx * H * (1 - (1 - (c.depth ?? 1)) * side * side);
 
 // The shape's own frame on the skeleton: its centre, and how far it leans.
 function frame(c, m, H) {
@@ -41,7 +46,7 @@ function frame(c, m, H) {
 // Where the face sits on the shape, in the shape's frame. Each eye: x, and w, how much of its width shows (the far eye
 // narrows as the shape turns and is gone by profile).
 function faceLayout(c, H, side, front) {
-  const rx = c.rx * H, ry = c.ry * H, F = c.face, fx = side * rx * 0.42, ey = F.y * ry, er = H * F.r, spread = Math.max(front, 0.32);
+  const rx = halfWidth(c, H, side), ry = c.ry * H, F = c.face, fx = side * rx * 0.42, ey = F.y * ry, er = H * F.r, spread = Math.max(front, 0.32);
   const k = Math.min(1, Math.max(0, (front - 0.2) / 0.35));
   const exo = Math.max(rx * F.gap * spread, er * (0.25 + 0.9 * k));
   const eyes = [-1, 1].map((s) => { const far = s * side > 0.05; return { s, far, w: far ? k : 1, x: fx + s * (exo + (far ? er * (1 - k) * 0.5 : 0)) }; });
@@ -52,12 +57,12 @@ function faceLayout(c, H, side, front) {
 function facePoints(c, m, H, pose) {
   const { side, front } = turn(pose), { cx, cy, tilt } = frame(c, m, H), L = faceLayout(c, H, side, front);
   const at = (lx, ly) => [cx + lx * Math.cos(tilt) - ly * Math.sin(tilt), cy + lx * Math.sin(tilt) + ly * Math.cos(tilt)];
-  return { eyeL: at(L.eyes[0].x, L.ey), eyeR: at(L.eyes[1].x, L.ey), mouth: at(L.fx, L.my), body: { cx, cy, rx: c.rx * H, ry: c.ry * H, tilt } };
+  return { eyeL: at(L.eyes[0].x, L.ey), eyeR: at(L.eyes[1].x, L.ey), mouth: at(L.fx, L.my), body: { cx, cy, rx: halfWidth(c, H, side), ry: c.ry * H, tilt } };
 }
 
 function drawShape(g, c, m, { H, pose, mood = 'smile', shadow = true, ground }) {
   const { yaw, side, front } = turn(pose), { cx, cy, tilt } = frame(c, m, H);
-  const ow = H * 0.0095, lw = H * 0.072 * (c.slim || 1), rx = c.rx * H, ry = c.ry * H;
+  const ow = H * 0.0095, lw = H * 0.072 * (c.slim || 1), rx = halfWidth(c, H, side), ry = c.ry * H;
   g.save(); g.lineCap = g.lineJoin = 'round';
   const tube = (pts, w, fill) => { for (const [col, ww] of [[INK, w + 2 * ow], [fill, w]]) { g.strokeStyle = col; g.lineWidth = ww; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) g.lineTo(p[0], p[1]); g.stroke(); } };
   const disc = (px, py, r, fill, line = true) => { g.beginPath(); g.arc(px, py, r, 0, 7); g.fillStyle = fill; g.fill(); if (line) { g.lineWidth = ow; g.strokeStyle = INK; g.stroke(); } };
@@ -80,7 +85,7 @@ function drawShape(g, c, m, { H, pose, mood = 'smile', shadow = true, ground }) 
     ell(foot[0] + side * H * 0.03, foot[1] - H * 0.012, H * (0.07 + 0.015 * Math.abs(side)), H * 0.048, c.shoe || c.body);
     if (!c.shoe) disc(foot[0], foot[1] - H * 0.045, H * 0.05, c.body, false);
   }
-  const shape = (inset = 0) => c.path(g, rx - inset, ry - inset);
+  const shape = (inset = 0) => c.path(g, rx - inset, ry - inset, side * side);
   g.save(); g.translate(cx, cy); g.rotate(tilt);
   const L = faceLayout(c, H, side, front), { fx, ey, er, spread } = L, F = c.face, d = { g, c, H, rx, ry, ow, fx, yaw, side, front, spread, disc, ell };
   c.behind?.(d);

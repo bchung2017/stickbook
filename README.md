@@ -118,8 +118,9 @@ What a shape character cannot do yet:
 - **Play the actions.** `play()` still draws every action as stick figures. The actions solve their contacts at the stick
   figure's proportions, and a shape character's arms are shorter than its body is wide, so most of them would not reach.
   An action for shape characters is written against `dress()` and `skinReach()`.
-- **Turn past profile.** Up to profile the shape turns as a solid: the far eye narrows and goes, the far arm is hidden
-  behind the shape, and a character's own parts hide or come forward (Heart's bunch and flower). There is no back view;
+- **Turn past profile.** Up to profile the shape turns as a solid: its outline changes with the turn where it should
+  (Heart is a heart from the front and a thinner teardrop from the side), the far eye narrows and goes, the far arm is
+  hidden behind the shape, and a character's own parts hide or come forward (Heart's bunch and flower). There is no back view;
   beyond about 90 degrees either way the face is still drawn.
 - **Act with the body.** No squash and stretch, no blinking, no hair or hat that lags behind a move. Those belong in the
   shape character kit when they are made.
