@@ -21,7 +21,7 @@ const crease = (g, c, a, b, w = 6) => { g.strokeStyle = c; g.lineWidth = w; g.li
 // skin, sleeve: colours; part: 'grip' is in two, 'back' to draw before the thing held and 'front' after it.
 export function closeHand(g, kind, { x, y, s = 1, rot = 0, flip = false, press = 0, skin = '#efc39c', sleeve = '#3f9a4f', line = LINE, part = 'both' } = {}) {
   const w = 7, cr = warm(skin), under = tint(skin, 0.93), nail = tint(skin, 1.1);
-  const cuff = (cx, top) => { box(g, line, cx - 133, top, 266, 800, 26); box(g, sleeve, cx - 126, top + 7, 252, 800, 20); box(g, line, cx - 133, top, 266, 56, 20); box(g, tint(sleeve, 0.78), cx - 126, top + 7, 252, 42, 15); };
+  const cuff = (cx, top) => { box(g, line, cx - 133, top, 266, 1600, 26); box(g, sleeve, cx - 126, top + 7, 252, 1600, 20); box(g, line, cx - 133, top, 266, 56, 20); box(g, tint(sleeve, 0.78), cx - 126, top + 7, 252, 42, 15); };
   const both = (f) => { f(w, line); f(0, skin); };   // the outline, then the shape in it
   const thumb = (cx, cy) => { oval(g, line, cx, cy, 35, 57, 0.3); oval(g, under, cx, cy, 28, 50, 0.3); };   // tucked under: only its side shows
   const knuckles = (o, c, list) => { for (const [kx, ky, r] of list) disc(g, c, kx, ky, r + o); };
