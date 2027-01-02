@@ -165,6 +165,38 @@ go. A dragged body hangs from its hands with its heels on the ground. Nobody typ
 Every link is measured after solving. An action that uses contact reports `miss` (the worst gap, in body heights) and
 declares `contactFrom` / `contactTo`; `npm run preview` samples it 30 times a second and fails above 2%.
 
+
+## Depth: a person and a thing (`src/depth.js`)
+
+`world.js` says where a hand goes; `depth.js` says what is in front of what. `stick()` paints a figure in one go, so a
+thing he handles could only go over all of him or under all of him. Here he comes apart into layers (each arm, the body,
+the head), each with a `z` in px toward the viewer, and so does the thing:
+
+```js
+import { interact, figureParts, layer, paint } from './src/depth.js';
+
+const page = { x: 540, y: 720, w: 128, h: 92, rot: -0.03, draw: (g) => { /* about its own middle, upright */ } };
+const hold = interact(g, page, [{
+  x: 430, y: 1010, H: 500, pose, look,
+  hands: { far: { how: 'grip', at: [-0.1, 0.5] }, near: { how: 'touch', at: [0.02, -0.06] } },   // at: in the page's width and height
+  over: { body: drawSkirt, head: drawFace },   // what a film draws on a figure, put in at the right depth
+}]);
+paint(layer(-500, drawRoom), figureParts(g, { ...helper, z: -40 }).parts, hold.parts);          // far to near
+```
+
+- `near` is the arm on the viewer's side (his left when he faces right), `far` the other; `R` and `L` also work.
+- `grip` is by the edge: the hand behind, its outer half showing. Hands are round; no thumb is drawn. `touch` is on the front: the whole arm is in front. `fist` is
+  closed round it, or an arm round it: in front.
+- Several figures can have hands on one thing: handing it over, two reading one page.
+- Arms are solved with `reach()`, and swung in across the body only where their own plane will not get there. `hold.figures`
+  gives each one's joints and `gap`, how far each hand is from its point as a share of his height. Keep it under 2%.
+- `z` on a figure says how near he stands; everything of his moves with it.
+- `stick(..., { parts: [] })` is the same drawing in layers. Without `parts` nothing about `stick()` changed.
+
+`npm run preview` draws `previews/holds.png`: seven ways of holding a thing, facing right and left, each checked from its
+pixels (a hand on the front is seen, a gripping hand is behind with its outer half showing) and for reach. Only the stick figure
+comes apart so far: a skin (`dress()`) is still painted in one go.
+
 ## Introductions (`intro/`)
 
 - `intro/detect.js`: which people in a brief are major. No model: share of narration words, sections present, with

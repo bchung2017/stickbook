@@ -14,8 +14,10 @@ export const P = { head: 0.15, stroke: 0.062, torso: 0.31, thigh: 0.24, shin: 0.
 // towards the body, as for a hand on the hip); without it the forearm keeps the upper arm's `out`.
 // Placement: by default the lowest foot stands on the ground line y at x. With hipAt: [x, y] the hip goes there instead
 // (sitting, lying, falling). rot turns the whole figure about that point (degrees, clockwise on screen). measure: only
-// return the joint positions, draw nothing. Returns { head, hip, neck, handR, handL, footR, footL } in screen space.
-export function stick(g, x, y, H, pose, color, { depth = 0.12, alpha = 1, look = null, hipAt = null, rot = 0, measure = false } = {}) {
+// return the joint positions, draw nothing. parts: an array; the figure is not drawn but taken apart into it, as
+// { z, part, draw } layers for src/depth.js to sort with the things it handles (z: how near the viewer the whole figure is,
+// px). Returns { head, hip, neck, handR, handL, footR, footL } in screen space.
+export function stick(g, x, y, H, pose, color, { depth = 0.12, alpha = 1, look = null, hipAt = null, rot = 0, measure = false, parts = null, z = 0 } = {}) {
   if (hipAt) [x, y] = hipAt;
   const cr = Math.cos(rot * D), sr = Math.sin(rot * D);
   const L = look || {}, coat = L.coat || color, trousers = L.trousers || color;
@@ -68,24 +70,41 @@ export function stick(g, x, y, H, pose, color, { depth = 0.12, alpha = 1, look =
   const overHead = (q) => q[2] === 'arm' && q[0][2][2] > hz && q[0][2][1] < hy + (P.head * H);
   const legs = draw.filter((q) => q[2] === 'leg'), arms = draw.filter((q) => q[2] === 'arm' && !overHead(q));
   const near = arms.filter((q) => q[0][1][2] >= 0), top = draw.filter(overHead);
-  arms.filter((q) => q[0][1][2] < 0).forEach(limb);
-  const hips = () => { line([scr(hR), scr(hL)], trousers); legs.forEach(limb); };   // near leg drawn last
-  hips();
-  // The spine as a quadratic through hip, mid and neck, then the shoulders sloping down from the neck.
-  const a = scr(hip), m = scr(mid), n = scr(neckTop);
-  g.strokeStyle = coat; g.lineWidth = W * 1.15;
-  g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(2 * m[0] - (a[0] + n[0]) / 2, 2 * m[1] - (a[1] + n[1]) / 2, n[0], n[1]); g.stroke();
-  line([a, scr(add(hip, axis(lean), P.torso * 0.08))], trousers, W * 1.22);   // the bottom tip is trousers, not coat
-  line([scr(shR), scr(neckTop), scr(shL)], coat);
-  if (L.shirt && cy > -0.15) {   // shirt front, seen whenever the chest is
-    line([scr(shirtTop), scr(shirtBot)], L.shirt, W * 0.5);
-    if (L.tie) line([scr(shirtTop), scr(add(shirtTop, [shirtBot[0] - shirtTop[0], shirtBot[1] - shirtTop[1], shirtBot[2] - shirtTop[2]], 0.6))], L.tie, W * 0.2);
+  const far = arms.filter((q) => q[0][1][2] < 0);
+  const n = scr(neckTop);
+  const body = () => {
+    const hips = () => { line([scr(hR), scr(hL)], trousers); legs.forEach(limb); };   // near leg drawn last
+    hips();
+    // The spine as a quadratic through hip, mid and neck, then the shoulders sloping down from the neck.
+    const a = scr(hip), m = scr(mid);
+    g.strokeStyle = coat; g.lineWidth = W * 1.15;
+    g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(2 * m[0] - (a[0] + n[0]) / 2, 2 * m[1] - (a[1] + n[1]) / 2, n[0], n[1]); g.stroke();
+    line([a, scr(add(hip, axis(lean), P.torso * 0.08))], trousers, W * 1.22);   // the bottom tip is trousers, not coat
+    line([scr(shR), scr(neckTop), scr(shL)], coat);
+    if (L.shirt && cy > -0.15) {   // shirt front, seen whenever the chest is
+      line([scr(shirtTop), scr(shirtBot)], L.shirt, W * 0.5);
+      if (L.tie) line([scr(shirtTop), scr(add(shirtTop, [shirtBot[0] - shirtTop[0], shirtBot[1] - shirtTop[1], shirtBot[2] - shirtTop[2]], 0.6))], L.tie, W * 0.2);
+    }
+  };
+  const headUp = () => {
+    line([n, scr(neckEnd)], L.skin || color, W * 0.62);
+    const h = scr(head), R = (P.head / 2) * H * (1 + depth * h[2]);
+    dot(h, L.skin || color, R);
+    if (look) face(g, h, R, Math.atan2(h[0] - n[0], n[1] - h[1]), Math.sin(yaw), Math.cos(yaw), look);
+  };
+  if (parts) {   // the same drawing, in layers: an arm is as near as its hand, and never changes sides with the body
+    g.restore();
+    const layer = (part, at, f) => parts.push({ part, z: z + at, draw: () => { g.save(); g.globalAlpha = alpha; g.lineCap = g.lineJoin = 'round'; g.lineWidth = W; f(); g.restore(); } });
+    const side = (q) => (q === draw.find((d) => d[2] === 'arm' && d[0][2][0] === out.handR[0] && d[0][2][1] === out.handR[1]) ? 'armR' : 'armL');
+    for (const q of far) layer(side(q), Math.min(-1, q[0][2][2] * H), () => limb(q));
+    layer('body', 0, body); layer('head', 1, headUp);
+    for (const q of [...near, ...top]) layer(side(q), Math.max(2, q[0][2][2] * H), () => limb(q));
+    return out;
   }
+  far.forEach(limb);
+  body();
   near.forEach(limb);
-  line([n, scr(neckEnd)], L.skin || color, W * 0.62);
-  const h = scr(head), R = (P.head / 2) * H * (1 + depth * h[2]);
-  dot(h, L.skin || color, R);
-  if (look) face(g, h, R, Math.atan2(h[0] - n[0], n[1] - h[1]), Math.sin(yaw), Math.cos(yaw), look);
+  headUp();
   top.forEach(limb);
   g.restore();
   return out;
