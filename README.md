@@ -181,6 +181,7 @@ Nothing spawns, and going behind a thing is part of the thing. The rules are in 
 - `passage(g, door, [{ parts, where }])`: a door and everyone who goes through it. `where` is `'here'` (in front of the wall),
   `'beyond'` (in the opening only, behind the leaf, and not at all once it is shut), or `'left'` / `'right'` (coming out past
   that jamb). Returns layers for `paint()`.
+- `mound(n, { x, floor, w, h })`: where each of a great many things lies in a heap, in the order to paint them. Only for a scene that is already a mess.
 - `audit(frames)`: set `globalThis.STAGE = []` before each frame, draw, keep the list; it says what appeared, went, jumped, had no
   `id`, changed sides of a door outside its opening, or went from in front of a thing to behind it without being one with it.
 

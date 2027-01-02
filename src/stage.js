@@ -18,6 +18,15 @@ export function route(u, legs, from = 0) {
   return legs.at(-1)[1](1, u);
 }
 
+// ---- A lot of something, as a mound: where each of n things lies, far to near, so that they are painted in this order. x: the middle;
+// floor: what it stands on; w, h: how wide and how high the whole heap is; lie: how far round each may be turned (radians).
+// Only for a scene that is already a mess (a book burning, a wreck): there many things are a mountain, never a row. Never in a calm one.
+export function mound(n, { x, floor, w, h, lie = 0.9, seed = 7 }) {
+  let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, out = [];
+  for (let i = 0; i < n; i++) { const up = 1 - Math.sqrt(1 - (i + 0.5) / n), half = (w / 2) * (1 - up) ** 0.8, k = 2 * r() - 1; out.push({ x: x + half * k, y: floor - h * up * (1 - 0.16 * k * k) - 10 * r(), rot: lie * (2 * r() - 1), pick: r() }); }
+  return out.sort((a, b) => a.y - b.y);
+}
+
 // ---- A doorway and everyone who goes through it, as one thing.
 // door: { id, x, y, w, floor, open (0 shut, 1 open), hinge: 'left' | 'right' (where the leaf is when it is open), thin (the leaf's
 //   width then), beyond(g) painting what is seen through it, leaf(g, x, w) painting the leaf w wide from x, frame(g)? }
@@ -68,9 +77,10 @@ export function audit(frames, { W = 1080, H = 1920, fps = 30 } = {}) {
       if (e) last = e;
     });
   }
-  // In front of a thing and later behind it, or the other way, without being one thing with it.
+  // In front of a thing and later behind it, or the other way, without being one thing with it. Whoever has hold of a thing may take
+  // it from behind him to before him, and a thing that has been clear of him may come back on either side; a door stays where it is.
   const over = (a, b) => a && b && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3], rel = new Map();
-  look.forEach((l, t) => { const all = [...l.entries()]; for (const [i, a] of all) if (a.kind === 'figure') for (const [j, b] of all) { if (b.kind === 'figure' || a.door === j || !over(a.box, b.box)) continue;
-    const r = a.min > b.max ? 'in front of' : a.max < b.min ? 'behind' : null; if (!r) continue; const k = `${i}|${j}`, was = rel.get(k); if (was && was !== r) say(`flip${k}`, t, `"${i}" was ${was} "${j}" and is now ${r} it: they are one thing (passage(), or interact())`); rel.set(k, r); } });
+  look.forEach((l, t) => { const all = [...l.entries()]; for (const [i, a] of all) if (a.kind === 'figure') for (const [j, b] of all) { if (b.kind === 'figure' || a.door === j) continue;
+    const r = a.min > b.max ? 'in front of' : a.max < b.min ? 'behind' : null, k = `${i}|${j}`, apart = !over(a.box, b.box); if (apart) { if (b.kind === 'thing') rel.delete(k); continue; } if (a.holds === j) { rel.delete(k); continue; } if (!r) continue; const was = rel.get(k); if (was && was !== r) say(`flip${k}`, t, `"${i}" was ${was} "${j}" and is now ${r} it: they are one thing (passage(), or interact())`); rel.set(k, r); } });
   return bad;
 }

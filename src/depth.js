@@ -86,7 +86,7 @@ export function interact(g, object, figures) {
   }
   let z = object.z ?? Math.max(...behind.map((p) => p.z)) + 1;
   for (const p of front) if (p.z <= z + 1) p.z = z + 1 + (p.z > 0 ? p.z / 1e4 : 0);   // a hand on the front is on the front, whatever the pose makes of it
-  const parts = done.flatMap((d) => d.parts);
+  const parts = done.flatMap((d) => d.parts); for (const d of done) for (const p of d.parts) if (p.seen && Object.keys(d.on).length) p.seen.holds = object.id;
   parts.push(loose(g, object, z));
   for (const d of done) {
     d.gap = {};

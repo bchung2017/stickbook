@@ -11,6 +11,8 @@ const want = [
   ['a hat that jumps', run(9, (t) => [book(t < 4 ? 500 : 640, 800, 'hat')]), /"hat" jumps 140 px/],
   ['a thing nobody named', run(3, () => [{ kind: 'thing', box: at(500, 800) }]), /no id/],
   ['a girl over a door painted by itself, then under it', run(9, (t) => (t < 5 ? [door, girl(110)] : [girl(110), door])), /was in front of "door" and is now behind/],
+  ['a book thrown clear, then behind him', run(15, (t) => { const b = book(t < 5 ? 500 : t < 10 ? 420 - 60 * (t - 5) : 180 + 60 * (t - 10), 800), m = { ...girl(520), id: 'man' }; return t < 8 ? [m, b] : [b, m]; }), null],
+  ['a book that slips behind him while it is beside him', run(9, (t) => (t < 5 ? [girl(520), book(500, 800)] : [book(500, 800), girl(520)])), /was behind "book" and is now in front/],
   ['a girl who fades in front of a shut door', run(9, (t) => (t < 5 ? [door, girl(110)] : [door])), /"girl" is gone/],
   ['a girl and the door as one thing', run(12, (t) => [door, ...(t < 11 ? [girl(t < 5 ? 130 - 6 * t : 100, { door: 'door', where: t < 5 ? 'here' : 'beyond', shut: t > 8 })] : [])].sort((a) => (t >= 5 && a.id === 'girl' ? -1 : 0))), null],
   ['a girl who is gone before the door has shut', run(12, (t) => [door, ...(t < 7 ? [girl(100, { door: 'door', where: 'beyond', shut: false })] : [])]), /before the door has shut/],

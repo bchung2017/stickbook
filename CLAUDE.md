@@ -44,6 +44,12 @@ Rules set by the operator:
   - A thing has one `id` from the start of the cut to its end, and is drawn at every moment of it: in the crate, in the
     hands, in the air, in the fire (`route()` in `src/stage.js`). Ask of every thing in a hand where he got it, and show that.
   - A heap things are taken from goes down by one each time, and what they are thrown on keeps them.
+- A large quantity is exaggerated, where the scene is already a mess (operator, 2027-01-02: "instead of a neat line of book,
+  have a giant pile"; then, `mound()` "should only be called upon if there is a certain level of mess/entropy already present
+  in the environment, like a book burning"). In a burning, a wreck, a looting or a floor of thrown-away tries, draw a
+  mountain of the things, taller than the person beside it and running off the frame if it can, never a row or a tidy stack.
+  In a calm scene draw no pile: "a student trying to read an A is not that chaotic and the pile looks out of place". A big
+  number there is words on the screen or nothing. Words and numbers stay exact; it is the picture that exaggerates.
 - Going behind is part of the thing (operator, the same day, of a girl drawn on top of the door that had shut behind her:
   "non-physical contact occlusion"; "the door + girl should be its own 'thing'"). The flag: a character whose occlusion is
   different at the end of a cut from what it was at the start. Whatever changed it (a door, a curtain, a cart) is then one
