@@ -32,7 +32,7 @@ Rules set by the operator:
   - A close-up, a hand filling the frame, is a shaped fist and not a nub: the operator likes "the shaped fist over the
     'missing hand' rendition", with "a much shorter index pointer finger". The finger is at the side of the fist, never in
     the middle, and stands out past the knuckles by about its own width; the other knuckles are rounded and the thumb is
-    folded across. `fist()` in the braille short (`production/src/braille_p0.js` in the studio repo) is the model.
+    tucked under (operator), only its side showing. `fist()` in the braille short (`production/src/braille_p0.js` in the studio repo) is the model.
   - On one thing, keep the two hands about a hand's width apart, so that neither reads as the other's finger (also the
     session's).
 - `npm run preview` must pass before anything is shown: every new action has a reference, every declared contact
