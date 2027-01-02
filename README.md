@@ -190,10 +190,11 @@ paint(layer(-500, drawRoom), figureParts(g, { ...helper, z: -40 }).parts, hold.p
 - Several figures can have hands on one thing: handing it over, two reading one page.
 - Arms are solved with `reach()`, and swung in across the body only where their own plane will not get there. `hold.figures`
   gives each one's joints and `gap`, how far each hand is from its point as a share of his height. Keep it under 2%.
+- `carry(parts, side, draw)` puts a second thing in his other hand, just under that arm: a lamp, a spike.
 - `z` on a figure says how near he stands; everything of his moves with it.
 - `stick(..., { parts: [] })` is the same drawing in layers. Without `parts` nothing about `stick()` changed.
 
-`npm run preview` draws `previews/holds.png`: seven ways of holding a thing, facing right and left, each checked from its
+`npm run preview` draws `previews/holds.png`: eight ways of holding a thing, facing right and left, each checked from its
 pixels (a hand on the front is seen, a gripping hand is behind with its outer half showing) and for reach. Only the stick figure
 comes apart so far: a skin (`dress()`) is still painted in one go.
 
