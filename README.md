@@ -103,7 +103,9 @@ const m = bones(SKINS.heart, 620, 800, 400, pose);                      // joint
 
 A **shape character** (`skins/shape_character/kit.js`) is one closed, outlined, flat-filled shape that is head and body at
 once, with short tube limbs, mitten hands and a face on the shape. It is told apart by its silhouette. It uses only the
-skeleton's hip, hip-to-neck line, elbows, hands and feet. Moods: `smile`, `happy`, `shy`, `oh`. A new one is a file in
+skeleton's hip, hip-to-neck line, elbows, hands and feet. Moods: `smile`, `happy`, `shy`, `oh`. Its arms join the shape below
+the face (Heart's shoulders are set low for that), and `points()` in `src/skin.js` gives the eyes and mouth on screen for
+a pose that has to find them. A new one is a file in
 that folder: its outline (`path`), sizes, colours, face and its own parts (hair, hat), then a line in `skins/index.js`.
 
 `skins.json` is the machine-readable list. `npm run preview` renders `previews/skins/<skin>.png` (six poses, the same for
@@ -116,10 +118,12 @@ What a shape character cannot do yet:
 - **Play the actions.** `play()` still draws every action as stick figures. The actions solve their contacts at the stick
   figure's proportions, and a shape character's arms are shorter than its body is wide, so most of them would not reach.
   An action for shape characters is written against `dress()` and `skinReach()`.
-- **Turn past profile.** There is no back view; beyond about 90 degrees either way the face is still drawn.
+- **Turn past profile.** Up to profile the shape turns as a solid: the far eye narrows and goes, the far arm is hidden
+  behind the shape, and a character's own parts hide or come forward (Heart's bunch and flower). There is no back view;
+  beyond about 90 degrees either way the face is still drawn.
 - **Act with the body.** No squash and stretch, no blinking, no hair or hat that lags behind a move. Those belong in the
   shape character kit when they are made.
-- **Reach far.** Two of them hold hands facing front, not in profile, and Heart's hands reach her hair, not her eyes.
+- **Reach far.** Two of them hold hands facing front, not in profile.
 
 ## Body language (`src/gestures.js`)
 

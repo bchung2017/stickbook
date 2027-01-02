@@ -25,6 +25,9 @@ export const bones = (skin, x, y, H, pose, opts = {}) => withBones(skin, () => s
 // reach() at the skin's proportions: the arm on `side` posed so its hand lands on the screen point `target`.
 export const skinReach = (skin, pose, side, target, x, y, H, opts = {}) => withBones(skin, () => reach(pose, side, target, x, y, tall(skin, H), opts));
 
+// Where the skin's face is, in screen space ({ eyeR, eyeL, mouth, body }), or null for a skin that does not say.
+export const points = (skin, x, y, H, pose, opts = {}) => (skin.points ? withBones(skin, () => skin.points(bones(skin, x, y, H, pose, opts), tall(skin, H), pose)) : null);
+
 // Draw a skin in a pose. Same placement as stick(): the lowest foot on the ground line y at x, or hipAt/rot in opts.
 // opts.mood picks the face where the skin has one. Returns the joints, plus whatever the skin reports (its body's centre and size).
 export function dress(g, skin, x, y, H, pose, opts = {}) {

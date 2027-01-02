@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0;background:#fffdf8"><script type="module">
 import { SKINS } from './skins/index.js';
-import { bones, dress, skinReach, drawBones } from './src/skin.js';
+import { bones, dress, skinReach, points, drawBones } from './src/skin.js';
 // One sheet per skin: the same six poses for every skin, the skeleton drawn over the first. Returns a PNG data URL.
 const K = 2, rest = (yaw) => ({ yaw, lean: 0, legR: [0, 4, 0], legL: [0, 4, 0], armR: [0, 20, 10], armL: [0, 20, 10] });
 const walk = (yaw, f) => ({ yaw, lean: 5, legR: [30 * f, 4, f > 0 ? 10 : 26], legL: [-28 * f, 4, f > 0 ? 26 : 10], armR: [-30 * f, 14, 24], armL: [30 * f, 14, 24] });
@@ -10,12 +10,20 @@ const paper = (g, w, h, dark) => {
   if (dark) { g.fillStyle = '#091932'; g.fillRect(0, 0, w, h); return; }
   const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#fff3f1'); bg.addColorStop(0.5, '#fffdf8'); bg.addColorStop(1, '#eef5fb'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
 };
-// Both hands up to the face: solved at the skin's own proportions, so a short-armed skin shows how far it gets.
+// Both hands over the eyes, solved at the skin's own proportions: reach() finds the swing and the bend, and the sideways
+// angle of the arm is tried here, so a short-armed skin gets as near as it can.
 const toFace = (skin, x, y, H) => {
-  const shape = skin.category === 'shape character';
-  let p = { ...rest(0), armR: [0, shape ? -14 : 14, 10], armL: [0, shape ? -14 : 14, 10] };
-  const m = bones(skin, x, y, H, p), h = H * (skin.height ?? 1);
-  for (const s of ['R', 'L']) p = skinReach(skin, p, s, shape ? [m.neck[0] + (s === 'R' ? 1 : -1) * h * 0.2, m.neck[1] - h * 0.13] : [m.head[0] + (s === 'R' ? 1 : -1) * h * 0.04, m.head[1]], x, y, H);
+  let p = rest(0);
+  const f = points(skin, x, y, H, p), m = bones(skin, x, y, H, p), h = H * (skin.height ?? 1);
+  for (const s of ['R', 'L']) {
+    const T = f ? f['eye' + s] : [m.head[0] + (s === 'R' ? 1 : -1) * h * 0.04, m.head[1]], key = 'arm' + s, hand = 'hand' + s;
+    let best = null;
+    for (let out = -75; out <= 20; out += 5) {
+      const q = skinReach(skin, { ...p, [key]: [0, out, 10] }, s, T, x, y, H), j = bones(skin, x, y, H, q)[hand], d = Math.hypot(j[0] - T[0], j[1] - T[1]);
+      if (!best || d < best[0]) best = [d, q];
+    }
+    p = best[1];
+  }
   return p;
 };
 window.skinSheet = (name) => {

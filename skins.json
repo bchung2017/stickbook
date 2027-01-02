@@ -52,12 +52,12 @@
   "bones": {
    "head": 0.02,
    "stroke": 0.062,
-   "torso": 0.27,
+   "torso": 0.18,
    "thigh": 0.09,
    "shin": 0.09,
    "upper": 0.12,
    "fore": 0.1,
-   "shoulderW": 0.265,
+   "shoulderW": 0.225,
    "hipW": 0.055,
    "neck": 0
   },
