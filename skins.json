@@ -1,0 +1,73 @@
+[
+ {
+  "name": "stick",
+  "title": "Stick figure",
+  "category": "stick figure",
+  "status": "approved",
+  "description": "The original figure: round head, stroke body and limbs, clothes and hair from a look.",
+  "source": "src/stick.js, unchanged"
+ },
+ {
+  "name": "hat",
+  "title": "Hat",
+  "category": "shape character",
+  "status": "unreviewed",
+  "description": "A pale blue egg whose body is also his head: small blue hat with a pink band, blue bow tie, dot eyes, stub limbs.",
+  "source": "the operator's drawing of the pair, references/skins/hat_and_heart/models.jpg",
+  "pair": "heart",
+  "height": 1,
+  "rx": 0.325,
+  "ry": 0.41,
+  "bones": {
+   "head": 0.02,
+   "stroke": 0.062,
+   "torso": 0.3,
+   "thigh": 0.09,
+   "shin": 0.09,
+   "upper": 0.12,
+   "fore": 0.1,
+   "shoulderW": 0.3,
+   "hipW": 0.1,
+   "neck": 0
+  },
+  "colors": {
+   "body": "#cdeef0",
+   "hat": "#a9cdf2",
+   "band": "#f7b6c8",
+   "tie": "#a9cdf2",
+   "tieLine": "#4a78c9"
+  }
+ },
+ {
+  "name": "heart",
+  "title": "Heart",
+  "category": "shape character",
+  "status": "unreviewed",
+  "description": "A slim pale pink heart whose body is also her head: side-swept pink hair, a side bunch, a flower, large eyes with lashes, blush, pink shoes.",
+  "source": "the operator's drawing of the pair, references/skins/hat_and_heart/models.jpg; the heart shape at the operator's ask",
+  "pair": "hat",
+  "height": 0.94,
+  "rx": 0.305,
+  "ry": 0.375,
+  "bones": {
+   "head": 0.02,
+   "stroke": 0.062,
+   "torso": 0.27,
+   "thigh": 0.09,
+   "shin": 0.09,
+   "upper": 0.12,
+   "fore": 0.1,
+   "shoulderW": 0.265,
+   "hipW": 0.055,
+   "neck": 0
+  },
+  "colors": {
+   "body": "#fcdde3",
+   "hair": "#f8bccb",
+   "strand": "#ee9cb2",
+   "shoe": "#f59db2",
+   "petal": "#fde3ea",
+   "pollen": "#f8dd8a"
+  }
+ }
+]

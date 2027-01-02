@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fffdf8"><script type="module">
+import { SKINS } from './skins/index.js';
+import { bones, dress, skinReach, drawBones } from './src/skin.js';
+// One sheet per skin: the same six poses for every skin, the skeleton drawn over the first. Returns a PNG data URL.
+const K = 2, rest = (yaw) => ({ yaw, lean: 0, legR: [0, 4, 0], legL: [0, 4, 0], armR: [0, 20, 10], armL: [0, 20, 10] });
+const walk = (yaw, f) => ({ yaw, lean: 5, legR: [30 * f, 4, f > 0 ? 10 : 26], legL: [-28 * f, 4, f > 0 ? 26 : 10], armR: [-30 * f, 14, 24], armL: [30 * f, 14, 24] });
+const star = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, k = i % 2 ? r * 0.28 : r; g.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); } g.fill(); };
+const heart = (g, x, y, s, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(x, y + s * 0.9); g.bezierCurveTo(x - s * 1.6, y - s * 0.2, x - s * 0.6, y - s * 1.2, x, y - s * 0.35); g.bezierCurveTo(x + s * 0.6, y - s * 1.2, x + s * 1.6, y - s * 0.2, x, y + s * 0.9); g.fill(); };
+const paper = (g, w, h, dark) => {
+  if (dark) { g.fillStyle = '#091932'; g.fillRect(0, 0, w, h); return; }
+  const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#fff3f1'); bg.addColorStop(0.5, '#fffdf8'); bg.addColorStop(1, '#eef5fb'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+};
+// Both hands up to the face: solved at the skin's own proportions, so a short-armed skin shows how far it gets.
+const toFace = (skin, x, y, H) => {
+  const shape = skin.category === 'shape character';
+  let p = { ...rest(0), armR: [0, shape ? -14 : 14, 10], armL: [0, shape ? -14 : 14, 10] };
+  const m = bones(skin, x, y, H, p), h = H * (skin.height ?? 1);
+  for (const s of ['R', 'L']) p = skinReach(skin, p, s, shape ? [m.neck[0] + (s === 'R' ? 1 : -1) * h * 0.2, m.neck[1] - h * 0.13] : [m.head[0] + (s === 'R' ? 1 : -1) * h * 0.04, m.head[1]], x, y, H);
+  return p;
+};
+window.skinSheet = (name) => {
+  const skin = SKINS[name], dark = skin.category === 'stick figure', cw = 270, ch = 400, H = 250, gy = 330;
+  const cells = [['front, with its skeleton', rest(0), 'smile', true], ['surprised', rest(0), 'oh'], ['three-quarter', { ...rest(40), armR: [20, 24, 20] }, 'happy'],
+    ['walk, facing right', walk(90, 1), 'happy'], ['walk, facing left', walk(-90, -1), 'smile'], ['hands to the face', null, 'shy']];
+  const c = document.createElement('canvas'); c.width = cw * cells.length * K; c.height = ch * K;
+  const g = c.getContext('2d'); g.scale(K, K); paper(g, cw * cells.length, ch, dark);
+  g.fillStyle = dark ? '#f8e3c4' : '#7a6a6a'; g.font = '600 17px sans-serif'; g.fillText(`${skin.title}  (${skin.category}, ${skin.status})`, 10, 24);
+  cells.forEach(([label, pose, mood, showBones], i) => {
+    const x = i * cw + cw / 2, p = pose || toFace(skin, x, gy, H);
+    const m = dress(g, skin, x, gy, H, p, { mood });
+    if (showBones) drawBones(g, m, dark ? '#fda22d' : '#e2568a');
+    g.fillStyle = dark ? '#fda22d' : '#7a6a6a'; g.font = '14px sans-serif'; g.textAlign = 'center'; g.fillText(label, x, ch - 22); g.textAlign = 'left';
+  });
+  return c.toDataURL('image/png');
+};
+// A pair together: hand in hand facing front (both hands solved onto one point), walking in profile, one hiding its face
+// while the other leans in. Returns the sheet and the worst gap between the two held hands, in figure heights.
+window.pairSheet = (an, bn) => {
+  const A = SKINS[an], B = SKINS[bn], W = 1600, Hh = 900, GY = 800;
+  const c = document.createElement('canvas'); c.width = W * K; c.height = Hh * K;
+  const g = c.getContext('2d'); g.scale(K, K); paper(g, W, Hh);
+  [[90, 150, 10, '#f9c6d3'], [420, 90, 8, '#bcd9f5'], [760, 180, 10, '#f9c6d3'], [1130, 110, 9, '#bcd9f5'], [1500, 200, 10, '#f9c6d3'], [600, 640, 7, '#bcd9f5'], [1060, 560, 8, '#f9c6d3']].forEach(([x, y, r, col]) => star(g, x, y, r, col));
+  let miss = 0;
+  { // The first leads: it holds a hand out towards the second at the second's shoulder height. The second is then placed
+    // from that hand, stepping in until its own hand gets there; nobody types the distance between them.
+    const H = 400, xa = 190; let a = rest(4), b = rest(-4), xb = xa + (A.rx * (A.height ?? 1) + B.rx * (B.height ?? 1) + 0.5) * H;
+    const sb = bones(B, xb, GY, H, b);
+    a = skinReach(A, a, 'R', [xb, sb.neck[1] + H * 0.1], xa, GY, H);
+    const hold = bones(A, xa, GY, H, a).handR, gap = (x) => { const q = skinReach(B, b, 'L', hold, x, GY, H), h = bones(B, x, GY, H, q).handL; return [Math.hypot(h[0] - hold[0], h[1] - hold[1]) / H, q]; };
+    while (gap(xb)[0] > 0.004 && xb > xa) xb -= 2;
+    b = gap(xb)[1];
+    const ja = dress(g, A, xa, GY, H, a), jb = dress(g, B, xb, GY, H, b);
+    miss = Math.hypot(ja.handR[0] - jb.handL[0], ja.handR[1] - jb.handL[1]) / H; }
+  { const H = 300, xa = 800, xb = 1010;
+    dress(g, A, xa, GY, H, walk(90, 1), { mood: 'happy' });
+    dress(g, B, xb, GY, H, { ...walk(90, 1), legR: [-28, 4, 26], legL: [30, 4, 10], armR: [30, 14, 24], armL: [-30, 14, 24] }, { mood: 'happy' });
+    heart(g, (xa + xb) / 2, GY - H * 1.05, 13, '#f59db2'); }
+  { const H = 300, xa = 1240, xb = 1470;
+    dress(g, A, xa, GY, H, { yaw: 55, lean: 10, legR: [6, 4, 0], legL: [-6, 4, 0], armR: [24, 22, 14], armL: [6, 24, 10] }, { mood: 'oh' });
+    dress(g, B, xb, GY, H, toFace(B, xb, GY, H), { mood: 'shy' }); }
+  g.fillStyle = '#7a6a6a'; g.font = '500 21px sans-serif'; g.textAlign = 'center';
+  g.fillText('hand in hand, both hands solved onto one point', 318, 862); g.fillText('walk in profile', 905, 862); g.fillText(`${B.title} hides, ${A.title} leans in`, 1358, 862);
+  return { url: c.toDataURL('image/png'), miss };
+};
+window.SKIN_NAMES = Object.keys(SKINS);
+window.PAIRS = Object.values(SKINS).filter((s) => s.pair && s.name < s.pair).map((s) => [s.name, s.pair]);
+window.READY = true;
+</script>

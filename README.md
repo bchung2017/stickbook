@@ -1,6 +1,12 @@
 # stickbook
 
-A dictionary of stick-figure actions: each one written once, reviewed once from a strip of frames, then reused.
+A skeleton, a dictionary of actions for it, and skins to draw on it.
+
+- **Skeleton** (`src/stick.js`): a figure posed from joint angles and projected to the screen, with its contacts solved
+  (`reach()`, `src/world.js`). It can return its joints without drawing anything.
+- **Actions** (`actions/`): each one written once, reviewed once from a strip of frames, then reused.
+- **Skins** (`skins/`): what is drawn on the joints. The stick figure is one; the shape characters Hat and Heart are the
+  first two others. See "Skins" below.
 
 The first twelve are lifted from the long Rouse film (the studio repo, `bchung2017/content-factory`:
 `production/src/rouse_2d.js`) with their scenery removed. The drawing and motion code is unchanged.
@@ -71,6 +77,49 @@ issues). `npm run preview` rewrites it and renders `previews/<name>.png`, 8 fram
 | `wait_patiently` | unreviewed | new: gesture | Waiting his turn: upright, hands clasped in front, a slow breath, a nod now and then |
 | `ponder` | unreviewed | new: gesture | Wondering: hand at the chin, the other forearm across the body, the hand coming away with a thought |
 | `converse` | unreviewed | new: volley | Two people talking in turn: one speaks with his hands, the other listens, then they change over |
+
+## Skins (`src/skin.js`, `skins/`)
+
+The skeleton and the drawing are separate (operator, 2027-01-02). `stick.js` works out where the joints are; a skin draws
+a character on them. A skin may carry its own proportions (`bones`), so the same pose gives a tall thin figure or a short
+round one, and its own `height` beside other figures.
+
+```js
+import { SKINS } from './skins/index.js';
+import { dress, bones, skinReach } from './src/skin.js';
+
+// Same placement as stick(): the lowest foot on the ground line y at x. Give both the same H; Heart comes out 0.94 of Hat.
+let hat = { yaw: 4, legR: [0, 4, 0], legL: [0, 4, 0], armR: [0, 20, 10], armL: [0, 20, 10] };
+hat = skinReach(SKINS.hat, hat, 'R', [520, 610], 300, 800, 400);      // reach() at the skin's proportions
+const j = dress(g, SKINS.hat, 300, 800, 400, hat, { mood: 'smile' });   // j.handR, j.body ... in your coordinates
+const m = bones(SKINS.heart, 620, 800, 400, pose);                      // joints only, nothing drawn
+```
+
+| Category | Skin | Status | What it is |
+|---|---|---|---|
+| stick figure | `stick` | approved | The original figure, drawn by `stick.js` unchanged; a `look` dresses it |
+| shape character | `hat` | unreviewed | A pale blue egg whose body is also his head: small hat with a pink band, bow tie, dot eyes |
+| shape character | `heart` | unreviewed | A slim pale pink heart whose body is also her head: side-swept hair, side bunch, flower, large eyes, pink shoes |
+
+A **shape character** (`skins/shape_character/kit.js`) is one closed, outlined, flat-filled shape that is head and body at
+once, with short tube limbs, mitten hands and a face on the shape. It is told apart by its silhouette. It uses only the
+skeleton's hip, hip-to-neck line, elbows, hands and feet. Moods: `smile`, `happy`, `shy`, `oh`. A new one is a file in
+that folder: its outline (`path`), sizes, colours, face and its own parts (hair, hat), then a line in `skins/index.js`.
+
+`skins.json` is the machine-readable list. `npm run preview` renders `previews/skins/<skin>.png` (six poses, the same for
+every skin, with the skeleton drawn over the first) and a sheet for each pair (`previews/skins/hat_and_heart.png`), and
+fails if the pair's held hands miss by more than 2% of figure height. `npm run preview -- --skins` renders only these.
+The operator's drawing of Hat and Heart is `references/skins/hat_and_heart/models.jpg`.
+
+What a shape character cannot do yet:
+
+- **Play the actions.** `play()` still draws every action as stick figures. The actions solve their contacts at the stick
+  figure's proportions, and a shape character's arms are shorter than its body is wide, so most of them would not reach.
+  An action for shape characters is written against `dress()` and `skinReach()`.
+- **Turn past profile.** There is no back view; beyond about 90 degrees either way the face is still drawn.
+- **Act with the body.** No squash and stretch, no blinking, no hair or hat that lags behind a move. Those belong in the
+  shape character kit when they are made.
+- **Reach far.** Two of them hold hands facing front, not in profile, and Heart's hands reach her hair, not her eyes.
 
 ## Body language (`src/gestures.js`)
 

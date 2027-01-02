@@ -1,4 +1,5 @@
-// Renders previews/<name>.png (a strip of frames per action) and writes registry.json.   node preview.mjs [--clip] [name ...]
+// Renders previews/<name>.png (a strip of frames per action) and writes registry.json.   node preview.mjs [--clip] [--skins] [name ...]
+// With no names it also renders the skins (previews/skins/<skin>.png, and a sheet per pair) and writes skins.json; --skins renders only those.
 // --clip also writes previews/<name>.mp4, the action in motion (a loop three times over), for judging timing.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -7,11 +8,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { ACTIONS } from './actions/index.js';
+import { SKINS } from './skins/index.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');   // resolves a global install too (NODE_PATH)
 const root = path.dirname(fileURLToPath(import.meta.url));
 const keys = ['name', 'status', 'issues', 'description', 'source', 'reference', 'faces', 'actors', 'looks', 'duration', 'loop', 'hold', 'travels', 'props', 'params'];
 fs.writeFileSync(path.join(root, 'registry.json'), JSON.stringify(Object.values(ACTIONS).map((a) => Object.fromEntries(keys.filter((k) => a[k] !== undefined).map((k) => [k, a[k]]))), null, 1) + '\n');
+
+const skinKeys = ['name', 'title', 'category', 'status', 'description', 'source', 'pair', 'height', 'rx', 'ry', 'bones', 'colors'];
+fs.writeFileSync(path.join(root, 'skins.json'), JSON.stringify(Object.values(SKINS).map((s) => Object.fromEntries(skinKeys.filter((k) => s[k] !== undefined).map((k) => [k, s[k]]))), null, 1) + '\n');
 
 // A new action must say what real-world references it was drawn from, before anyone is asked to review it.
 for (const a of Object.values(ACTIONS)) if (a.status !== 'approved' && a.source.startsWith('new') && !a.reference?.shows?.length) {
@@ -35,8 +40,8 @@ const page = await browser.newPage();
 page.on('pageerror', (e) => { console.error('page error:', e.message); process.exitCode = 1; });
 await page.goto(`http://127.0.0.1:${server.address().port}/preview.html`);
 await page.waitForFunction('window.READY === true', null, { timeout: 15000 });
-const args = process.argv.slice(2).filter((a) => a !== '--clip'), clips = process.argv.includes('--clip');
-const names = args.length ? args : await page.evaluate('window.NAMES');
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--')), clips = process.argv.includes('--clip'), onlySkins = process.argv.includes('--skins');
+const names = onlySkins ? [] : args.length ? args : await page.evaluate('window.NAMES');
 fs.mkdirSync(path.join(root, 'previews'), { recursive: true });
 for (const name of names) {
   const url = await page.evaluate((n) => window.strip(n), name);
@@ -52,6 +57,20 @@ if (clips) for (const name of names) {
   for (let i = 0; i < Math.round(seconds * 30); i++) ff.stdin.write(Buffer.from((await page.evaluate(([n, t]) => window.clipFrame(n, t), [name, i / 30])).split(',')[1], 'base64'));
   ff.stdin.end(); await done;
   console.log(`previews/${name}.mp4  (${seconds.toFixed(1)} s)`);
+}
+// Skins: one sheet each, and one per pair with its hand-hold measured like any other contact.
+if (onlySkins || !args.length) {
+  await page.goto(`http://127.0.0.1:${server.address().port}/skins.html`);
+  await page.waitForFunction('window.READY === true', null, { timeout: 15000 });
+  const save = (file, url) => { fs.writeFileSync(path.join(root, 'previews', 'skins', file), Buffer.from(url.split(',')[1], 'base64')); };
+  fs.mkdirSync(path.join(root, 'previews', 'skins'), { recursive: true });
+  for (const name of await page.evaluate('window.SKIN_NAMES')) { save(`${name}.png`, await page.evaluate((n) => window.skinSheet(n), name)); console.log(`previews/skins/${name}.png`); }
+  for (const [a, b] of await page.evaluate('window.PAIRS')) {
+    const { url, miss } = await page.evaluate(([x, y]) => window.pairSheet(x, y), [a, b]);
+    save(`${a}_and_${b}.png`, url);
+    if (miss > 0.02) process.exitCode = 1;
+    console.log(`previews/skins/${a}_and_${b}.png   held hands miss ${(miss * 100).toFixed(1)}% of height${miss > 0.02 ? '  FAIL (limit 2%)' : ''}`);
+  }
 }
 await browser.close();
 server.close();

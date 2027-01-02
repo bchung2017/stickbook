@@ -3,6 +3,11 @@
 stickbook is a dictionary of stick-figure actions for the "What It Cost" films: each action is written once, reviewed
 once by the operator from a strip and a clip, then reused. `README.md` has the layout and the API.
 
+Since 2027-01-02 it is also a skeleton with skins on top (operator: treat the original stickbook as the skeleton and
+rigging, and add skins over it). `src/stick.js` is the skeleton and the stick figure; `src/skin.js` draws any skin on its
+joints; `skins/<category>/` holds them, listed in `skins/index.js`. The first category besides the stick figure is the
+shape character, and its first two skins are Hat and Heart, a pair for a separate channel of that name.
+
 Rules set by the operator:
 
 - Before drawing any new action, search the web for "<action> side view", study real examples, and record what they
@@ -26,3 +31,9 @@ Rules set by the operator:
   a feature branch.
 
 - Reference pictures come from `reference/lookup.mjs` (headed browser, `xvfb-run -a`) and are committed to `references/<action>/`; `reference/README.md` records which sources and wordings work. Text about an action is not a reference: preview fails a new action with no pictures. Look at the grid before drawing and again against the finished strip. If no source returns a usable grid, ask the operator for pictures.
+- A skin draws; it does not pose. Poses, `reach()` and contact stay the skeleton's, at the skin's own proportions
+  (`bones()`, `skinReach()` in `src/skin.js`). Don't change `src/stick.js` or an action to suit a skin: every film made so
+  far draws through them.
+- A skin has a `status` like an action, and only the operator sets it to `approved`. Hat and Heart follow the operator's
+  drawing (`references/skins/hat_and_heart/models.jpg`) and the notes in `skins/shape_character/heart.js`; roundness is
+  what makes them read as cute, so no points or straight edges on either.
