@@ -26,7 +26,7 @@ export default shapeCharacter({
   // Her face is low on the heart, so her shoulders are too: the arms join the shape under the mouth, not beside the eyes.
   bones: { ...SHORT, torso: 0.18, shoulderW: 0.225, hipW: 0.055 }, height: 0.94,
   rx: 0.305, ry: 0.375, slim: 0.82, body: C.body, shoe: C.shoe, colors: C,
-  face: { y: 0.16, gap: 0.2, r: 0.034, squash: 0.9, shine: true, lashes: true, blush: true },
+  face: { y: 0.04, gap: 0.2, r: 0.034, squash: 0.9, shine: true, lashes: true, blush: true },
   path(g, a, b) {
     g.beginPath(); g.moveTo(0, -0.66 * b);
     g.bezierCurveTo(-0.22 * a, -1.1 * b, -1.06 * a, -1.08 * b, -1.0 * a, -0.2 * b); g.bezierCurveTo(-0.93 * a, 0.4 * b, -0.34 * a, 0.86 * b, -0.07 * a, 0.975 * b);
