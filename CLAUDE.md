@@ -78,6 +78,9 @@ Rules set by the operator:
   hair, a flap, a strap) goes through `swing()` in `src/swing.js`: sent to a new position it goes past it and settles, a
   jolt sets it flapping, and it bounces off what it closes against. Never choose its position from a mood or a flag, and
   never let it jump when the figure turns round: carry it across.
+  A frightened wearer's loose part trembles (operator, 2027-01-02: "when lid is scared, make the lid tremble while bouncing
+  as needed, not pointed in a particular direction or up"): a `'tremble'` event for as long as the fear lasts, about a low
+  rest position so that it chatters against its stop. Don't hold it raised or aimed anywhere while he is afraid.
 - A skin draws; it does not pose. Poses, `reach()` and contact stay the skeleton's, at the skin's own proportions
   (`bones()`, `skinReach()` in `src/skin.js`). Don't change `src/stick.js` or an action to suit a skin: every film made so
   far draws through them.

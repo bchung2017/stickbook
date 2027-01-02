@@ -137,7 +137,8 @@ const lid = swing(16, [[1.1, 78], [1.55, 'kick', 14], [6.95, 16]], { stop: [12, 
 lid(t)   // flung open at 1.1 s (past 78, then settling), flapped by a jolt at 1.55 s, swung shut at 6.95 s
 ```
 
-An event is `[when, new rest]` or `[when, 'kick', size]`. `hz` is swings a second, `damp` how soon it dies away, `stop` what
+An event is `[when, new rest]`, `[when, 'kick', size]` or `[from, 'tremble', size, until]` (an irregular shake for as long
+as the wearer is frightened or cold, so the part is never held pointing one way). `hz` is swings a second, `damp` how soon it dies away, `stop` what
 the part bounces off, and after `settle` seconds an event is exactly over, so a loop closes if its last event is that long
 before the end. When a figure turns round, move the part's hinge across with a number that goes from one side to the
 other; don't flip it with the face.
