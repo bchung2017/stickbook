@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">
+import { closeHand } from './src/hand.js';
+import { interact, figureParts, paint } from './src/depth.js';
+// Hands at the two sizes they are seen: filling the frame, and on a whole figure (with a piece of it three times as large).
+const K = 2, CW = 430, TOP = 470, BOT = 560, H = 400, GY = 500;
+const A = { skin: '#efc39c', hair: '#a5562a', coat: '#3f7fd0', trousers: '#26386b', shoes: '#14110f' }, B = { skin: '#c99672', hair: '#1c1712', coat: '#b5533c', trousers: '#2c2833', shoes: '#14110f' }, C = { skin: '#e2b48f', hair: '#f2c744', coat: '#3f9a4f', trousers: '#2c3b34', shoes: '#14110f' };
+const stand = (yaw, more = {}) => ({ yaw, lean: 4, curl: 6, legR: [6, 8, 4], legL: [-6, 8, 2], armR: [10, 8, 14], armL: [-4, 8, 12], ...more });
+const sheet = (g, x, y, w, h) => { g.fillStyle = '#0c0714'; g.fillRect(x - 4, y - 4, w + 8, h + 8); g.fillStyle = '#fbf6e9'; g.fillRect(x, y, w, h); };
+const dots = (g, x, y, n, r = 9) => { g.fillStyle = '#4a3a58'; for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) if ((i * 5 + k) % 3) { g.beginPath(); g.arc(x + i * 34, y + k * 34, r, 0, 7); g.fill(); } };
+const CLOSE = {
+  'point: a finger on it': (g) => { sheet(g, 50, 80, 330, 180); dots(g, 90, 120, 8); closeHand(g, 'point', { x: 170, y: 186, rot: -0.12, s: 0.8 }); },
+  'flat: laid on it': (g) => { sheet(g, 50, 80, 330, 220); dots(g, 90, 110, 8); closeHand(g, 'flat', { x: 220, y: 130, rot: 0.1, s: 0.8, skin: B.skin, sleeve: B.coat }); },
+  'fist: shut, or knocking': (g) => { g.fillStyle = '#6b4630'; g.fillRect(60, 40, 310, 430); g.fillStyle = '#45291b'; for (const x of [140, 220, 300]) g.fillRect(x, 40, 6, 430); closeHand(g, 'fist', { x: 215, y: 190, rot: -0.08, s: 0.8, sleeve: A.coat }); },
+  'grip: by the edge': (g) => { const o = { x: 215, y: 210, s: 0.8, skin: C.skin, sleeve: C.coat }; closeHand(g, 'grip', { ...o, part: 'back' }); sheet(g, 60, 210, 310, 220); dots(g, 90, 316, 8); closeHand(g, 'grip', { ...o, part: 'front' }); },
+};
+const page = (x, y, w, h) => ({ x, y, w, h, draw: (g) => { sheet(g, -w / 2, -h / 2, w, h); g.fillStyle = '#4a3a58'; for (let i = 0; i < 6; i++) for (let k = 0; k < 3; k++) if ((i * 7 + k) % 3) { g.beginPath(); g.arc(-w * 0.38 + i * w * 0.15, -h * 0.25 + k * h * 0.22, 3, 0, 7); g.fill(); } } });
+const BODY = {
+  'round: every hand, unless told': (g) => { const f = figureParts(g, { x: 170, y: GY, H, look: A, pose: stand(50, { armL: [60, 10, 40] }) }); paint(f.parts); return f.joints.handL; },
+  'point: across the room, or at a thing': (g) => { const f = figureParts(g, { x: 150, y: GY, H, look: B, pose: stand(66, { armL: [86, 6, 4], handL: 'point' }) }); paint(f.parts); return f.joints.handL; },
+  'point: on a page': (g) => { const r = interact(g, page(240, 262, 124, 90), [{ x: 150, y: GY, H, look: A, pose: stand(50, { armR: [40, 8, 50], armL: [40, 8, 50], handL: 'point' }), hands: { far: { how: 'grip', at: [-0.12, 0.5] }, near: { how: 'touch', at: [-0.04, 0.06] } } }]); paint(r.parts); return r.figures[0].joints.handL; },
+  'flat: laid on a page': (g) => { const r = interact(g, page(240, 262, 124, 90), [{ x: 150, y: GY, H, look: C, pose: stand(50, { armR: [40, 8, 50], armL: [40, 8, 50], handL: 'flat' }), hands: { far: { how: 'grip', at: [-0.12, 0.5] }, near: { how: 'touch', at: [-0.04, 0.06] } } }]); paint(r.parts); return r.figures[0].joints.handL; },
+};
+window.handSheet = () => {
+  const c = document.createElement('canvas'); c.width = CW * 4 * K; c.height = (TOP + BOT) * K; const g = c.getContext('2d'); g.scale(K, K); g.fillStyle = '#2a1f3d'; g.fillRect(0, 0, c.width, c.height);
+  const label = (s, x, y) => { g.fillStyle = '#f7efe2'; g.font = '600 15px sans-serif'; g.fillText(s, x, y); };
+  Object.entries(CLOSE).forEach(([name, f], i) => { g.save(); g.translate(i * CW, 0); g.beginPath(); g.rect(4, 0, CW - 8, TOP - 6); g.clip(); f(g); g.restore(); label(name, i * CW + 12, 24); });
+  Object.entries(BODY).forEach(([name, f], i) => {
+    const one = (q) => f(q), x0 = i * CW; g.save(); g.translate(x0, TOP); g.fillStyle = '#1b1329'; g.fillRect(0, GY + 12, CW, 60); const at = one(g) || [222, 250]; g.restore();
+    const R = 74, ix = x0 + CW - R - 16, iy = TOP + 392; g.save(); g.beginPath(); g.arc(ix, iy, R, 0, 7); g.fillStyle = '#2a1f3d'; g.fill(); g.clip(); g.translate(ix, iy); g.scale(3, 3); g.translate(-at[0], -at[1]); one(g); g.restore();
+    g.strokeStyle = '#ffc53d'; g.lineWidth = 3; g.beginPath(); g.arc(ix, iy, R, 0, 7); g.stroke(); label(name, x0 + 12, TOP + 24);
+  });
+  return c.toDataURL('image/png');
+};
+window.READY = true;
+</script>

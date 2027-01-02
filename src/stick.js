@@ -4,12 +4,14 @@
 // Angles in degrees. yaw: 0 faces the viewer, 90 faces screen right. lean: forward tilt of the torso. curl: extra
 // forward bend of the upper back (the spine rounds, the head tucks a little more), drawn as one smooth curve.
 // Legs and arms: flex (forward swing from hanging down), out (sideways), bend (knee bends back, elbow forward).
+import { bodyHand } from './hand.js';
 const D = Math.PI / 180;
 export const P = { head: 0.15, stroke: 0.062, torso: 0.31, thigh: 0.24, shin: 0.24, upper: 0.15, fore: 0.15, shoulderW: 0.068, hipW: 0.04, neck: 0.03 };
 
 // look (optional): { skin, hair, hairStyle: 'short'|'bald', beard, mustache, glasses, hat: 'top'|'bowler'|'cap', hatColor,
 //   coat (torso and arms), shirt (shirt front at the chest), tie, trousers (legs and hips), shoes }
 // Unset clothing falls back to `color`.
+// pose.handR, pose.handL: 'round' (the default), 'point' or 'flat' (src/hand.js); they show where look has a skin.
 // An arm is [flex, out, bend] or [flex, out, bend, foreOut]: foreOut swings the forearm sideways on its own (negative: back in
 // towards the body, as for a hand on the hip); without it the forearm keeps the upper arm's `out`.
 // Placement: by default the lowest foot stands on the ground line y at x. With hipAt: [x, y] the hip goes there instead
@@ -43,7 +45,7 @@ export function stick(g, x, y, H, pose, color, { depth = 0.12, alpha = 1, look =
   }
   for (const [side, A] of [[1, pose.armR], [-1, pose.armL]]) {
     const s0 = shoulder(side), e = add(s0, dir(A[0] + side * tw, A[1] ?? 10, side), P.upper);
-    segs.push([[s0, e, add(e, dir(A[0] + side * tw + (A[2] ?? 0), A[3] ?? A[1] ?? 10, side), P.fore)], coat, 'arm']);
+    segs.push([[s0, e, add(e, dir(A[0] + side * tw + (A[2] ?? 0), A[3] ?? A[1] ?? 10, side), P.fore)], coat, 'arm', side > 0 ? 'R' : 'L']);
   }
   const shirtTop = add(neckTop, fwd, 0.012), shirtBot = add(add(mid, up2, P.torso * 0.12), fwd, 0.012);
   // Plant the lowest foot on the ground line (unless the pose is airborne, given as air: height off the ground).
@@ -54,14 +56,14 @@ export function stick(g, x, y, H, pose, color, { depth = 0.12, alpha = 1, look =
   const out = { head: scr(head), hip: scr(hip), neck: scr(neckTop), handR: scr(segs[2][0][2]), handL: scr(segs[3][0][2]),
     elbowR: scr(segs[2][0][1]), elbowL: scr(segs[3][0][1]), footR: scr(segs[0][0][2]), footL: scr(segs[1][0][2]), W };
   if (measure) return out;
-  const draw = segs.map(([p, c, kind]) => [p.map(scr), c, kind]).sort((a, b) => (a[0][1][2] + a[0][2][2]) - (b[0][1][2] + b[0][2][2]));
+  const draw = segs.map(([p, c, kind, sd]) => [p.map(scr), c, kind, sd]).sort((a, b) => (a[0][1][2] + a[0][2][2]) - (b[0][1][2] + b[0][2][2]));
   g.save(); g.globalAlpha = alpha; g.lineCap = g.lineJoin = 'round'; g.lineWidth = W;
   const line = (q, c, w = W) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(q[0][0], q[0][1]); for (const p of q.slice(1)) g.lineTo(p[0], p[1]); g.stroke(); };
   const dot = (p, c, r) => { g.fillStyle = c; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); };
-  const limb = ([q, c, kind]) => {
+  const limb = ([q, c, kind, sd]) => {
     line(q, c);
     if (kind === 'leg' && L.shoes) { const f = q[2], t = Math.sin(yaw) * W * 0.55, toe = [f[0] + t * cr, f[1] + t * sr]; line([f, toe], L.shoes, W * 1.05); }
-    if (kind === 'arm' && L.skin) dot(q[2], L.skin, W * 0.62);
+    if (kind === 'arm' && L.skin) { const h = pose['hand' + sd]; if (h && h !== 'round') bodyHand(g, h, q[2], q[1], W, L.skin, sy >= 0 ? 1 : -1); else dot(q[2], L.skin, W * 0.62); }
   };
   // Order. Legs: both go under the torso in every view; its bottom tip is drawn in the trouser colour, so where it
   // overlaps them it reads as trousers. Arms: far arm under the body, near arm over it. Head over everything, except an arm whose hand is up in front
@@ -95,7 +97,7 @@ export function stick(g, x, y, H, pose, color, { depth = 0.12, alpha = 1, look =
   if (parts) {   // the same drawing, in layers: an arm is as near as its hand, and never changes sides with the body
     g.restore();
     const layer = (part, at, f) => parts.push({ part, z: z + at, draw: () => { g.save(); g.globalAlpha = alpha; g.lineCap = g.lineJoin = 'round'; g.lineWidth = W; f(); g.restore(); } });
-    const side = (q) => (q === draw.find((d) => d[2] === 'arm' && d[0][2][0] === out.handR[0] && d[0][2][1] === out.handR[1]) ? 'armR' : 'armL');
+    const side = (q) => 'arm' + q[3];
     for (const q of far) layer(side(q), Math.min(-1, q[0][2][2] * H), () => limb(q));
     layer('body', 0, body); layer('head', 1, headUp);
     for (const q of [...near, ...top]) layer(side(q), Math.max(2, q[0][2][2] * H), () => limb(q));

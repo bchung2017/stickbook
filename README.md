@@ -170,6 +170,14 @@ Every link is measured after solving. An action that uses contact reports `miss`
 declares `contactFrom` / `contactTo`; `npm run preview` samples it 30 times a second and fails above 2%.
 
 
+## Hands (`src/hand.js`)
+
+Two sizes. A hand filling the frame: `closeHand(g, 'point' | 'fist' | 'flat' | 'grip', { x, y, s, rot, flip, press, skin,
+sleeve })`, placed by the point it touches; `grip` is drawn in two, `part: 'back'` before the thing and `part: 'front'` after
+it. The same hand on a whole figure, a few pixels across: `round` by default, or the pose asks for `handR: 'point'` or
+`handL: 'flat'`, and `stick()` draws it. `previews/hands.png` shows all of them. The rules are in `CLAUDE.md`, "Hands and
+fingers".
+
 ## Depth: a person and a thing (`src/depth.js`)
 
 `world.js` says where a hand goes; `depth.js` says what is in front of what. `stick()` paints a figure in one go, so a
@@ -189,7 +197,7 @@ paint(layer(-500, drawRoom), figureParts(g, { ...helper, z: -40 }).parts, hold.p
 ```
 
 - `near` is the arm on the viewer's side (his left when he faces right), `far` the other; `R` and `L` also work.
-- `grip` is by the edge: the hand behind, its outer half showing. Hands are round: no thumbs, no fingers (the rule is in `CLAUDE.md`, "Hands and fingers"). `touch` is on the front: the whole arm is in front. `fist` is
+- `grip` is by the edge: the hand behind, its outer half showing. No thumb is drawn over it. `touch` is on the front: the whole arm is in front. `fist` is
   closed round it, or an arm round it: in front.
 - Several figures can have hands on one thing: handing it over, two reading one page.
 - Arms are solved with `reach()`, and swung in across the body only where their own plane will not get there. `hold.figures`

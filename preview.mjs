@@ -68,6 +68,13 @@ if (!args.length && !onlySkins) {
   if (bad.length || worst > 0.02) process.exitCode = 1;
   console.log(`previews/holds.png   ${bad.length} wrong in depth, worst contact miss ${(worst * 100).toFixed(1)}% of height${bad.length || worst > 0.02 ? '  FAIL' : ''}`);
 }
+// Hands at both sizes (src/hand.js): one sheet, to be looked at.
+if (!args.length && !onlySkins) {
+  await page.goto(`http://127.0.0.1:${server.address().port}/hands.html`);
+  await page.waitForFunction('window.READY === true', null, { timeout: 15000 });
+  fs.writeFileSync(path.join(root, 'previews', 'hands.png'), Buffer.from((await page.evaluate('window.handSheet()')).split(',')[1], 'base64'));
+  console.log('previews/hands.png');
+}
 // Skins: one sheet each, and one per pair with its hand-hold measured like any other contact.
 if (onlySkins || !args.length) {
   await page.goto(`http://127.0.0.1:${server.address().port}/skins.html`);
