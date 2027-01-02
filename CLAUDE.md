@@ -37,6 +37,19 @@ Rules set by the operator:
     reading, not the operator's words).
   - `point` in close-up is approved ("much better!"). `fist`, `flat`, `grip` and the two body-size hands are drawn to match it
     from `references/hands` and `references/hands_grip`, and have not been reviewed.
+- Nothing spawns (operator, 2027-01-02, of a man throwing books on a fire, a new one in his hands each time: "magically
+  spawns new books in his hands", "breaks physics"). The same for a person and for a thing, and it lives here now:
+  - What is in the picture was there when the cut began, came in over an edge of the frame or through a door, or was taken
+    from where it lay. It goes the same ways. Nobody and nothing pops up, fades, is swapped for another or jumps.
+  - A thing has one `id` from the start of the cut to its end, and is drawn at every moment of it: in the crate, in the
+    hands, in the air, in the fire (`route()` in `src/stage.js`). Ask of every thing in a hand where he got it, and show that.
+  - A heap things are taken from goes down by one each time, and what they are thrown on keeps them.
+- Going behind is part of the thing (operator, the same day, of a girl drawn on top of the door that had shut behind her:
+  "non-physical contact occlusion"; "the door + girl should be its own 'thing'"). The flag: a character whose occlusion is
+  different at the end of a cut from what it was at the start. Whatever changed it (a door, a curtain, a cart) is then one
+  thing with that character and is drawn with them by `passage()` in `src/stage.js`, never painted by itself.
+- `audit()` in `src/stage.js` checks both, frame by frame; `checks.mjs` holds the cases it must catch. A film runs it over
+  every cut before its pictures are locked.
 - `npm run preview` must pass before anything is shown: every new action has a reference, every declared contact
   holds within 2% of figure height, and every hold in `holds.html` is read back from its pixels: what should be in front is.
   A way of holding that is not on that sheet yet is added to it before a film uses it.

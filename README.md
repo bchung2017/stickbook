@@ -171,6 +171,21 @@ Every link is measured after solving. An action that uses contact reports `miss`
 declares `contactFrom` / `contactTo`; `npm run preview` samples it 30 times a second and fails above 2%.
 
 
+## The stage (`src/stage.js`)
+
+Nothing spawns, and going behind a thing is part of the thing. The rules are in `CLAUDE.md`; this is the code.
+
+- `route(u, [[until, (k, u) => place], ...])`: where a thing is over a cut, one leg after another, each beginning where the last
+  one ended. Draw it with `interact()` while it is held and `loose(g, thing, z)` (`src/depth.js`) while it is not, with the same
+  `id`. `carry(parts, side, thing, g)` is for a second thing in the other hand.
+- `passage(g, door, [{ parts, where }])`: a door and everyone who goes through it. `where` is `'here'` (in front of the wall),
+  `'beyond'` (in the opening only, behind the leaf, and not at all once it is shut), or `'left'` / `'right'` (coming out past
+  that jamb). Returns layers for `paint()`.
+- `audit(frames)`: set `globalThis.STAGE = []` before each frame, draw, keep the list; it says what appeared, went, jumped, had no
+  `id`, changed sides of a door outside its opening, or went from in front of a thing to behind it without being one with it.
+
+`previews/stage.png` shows both, and `node checks.mjs` runs the made-up stages `audit()` has to judge right.
+
 ## Hands (`src/hand.js`)
 
 Two sizes. A hand filling the frame: `closeHand(g, 'point' | 'fist' | 'flat' | 'grip', { x, y, s, rot, flip, press, skin,
@@ -203,7 +218,7 @@ paint(layer(-500, drawRoom), figureParts(g, { ...helper, z: -40 }).parts, hold.p
 - Several figures can have hands on one thing: handing it over, two reading one page.
 - Arms are solved with `reach()`, and swung in across the body only where their own plane will not get there. `hold.figures`
   gives each one's joints and `gap`, how far each hand is from its point as a share of his height. Keep it under 2%.
-- `carry(parts, side, draw)` puts a second thing in his other hand, just under that arm: a lamp, a spike.
+- `carry(parts, side, thing, g)` puts a second thing in his other hand, just under that arm: a lamp, a spike.
 - `z` on a figure says how near he stands; everything of his moves with it.
 - `stick(..., { parts: [] })` is the same drawing in layers. Without `parts` nothing about `stick()` changed.
 

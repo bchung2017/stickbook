@@ -10,6 +10,7 @@
 //
 // Never draw a hand, or a dot for one, over a thing by hand: that is what this is for.
 import { stick, reach } from './stick.js';
+import { note } from './stage.js';
 
 const PLAIN = '#f2efe8';
 // The arm on the viewer's side of the body, and the other one. Facing right that is his left arm.
@@ -17,7 +18,7 @@ export const nearSide = (pose) => ((pose.yaw ?? 90) >= 0 ? 'L' : 'R');
 export const farSide = (pose) => (nearSide(pose) === 'L' ? 'R' : 'L');
 
 // far to near; layers at the same depth keep the order they were given in
-export function paint(...lists) { lists.flat(Infinity).filter(Boolean).map((p, i) => [p, i]).sort((a, b) => a[0].z - b[0].z || a[1] - b[1]).forEach(([p]) => p.draw()); }
+export function paint(...lists) { lists.flat(Infinity).filter(Boolean).map((p, i) => [p, i]).sort((a, b) => a[0].z - b[0].z || a[1] - b[1]).forEach(([p]) => { if (p.seen) note(p.seen); p.draw(); }); }
 export const layer = (z, draw, part = 'thing') => ({ z, draw, part });
 
 // A figure: { x, y, H, pose, look, color, opts (stick()'s hipAt, rot, alpha), z, over }. z: how near the viewer he stands
@@ -25,9 +26,24 @@ export const layer = (z, draw, part = 'thing') => ({ z, draw, part });
 // body and under the near arm, a face over the head and under a raised hand.
 export function figureParts(g, f) {
   const parts = [], z = f.z || 0, joints = stick(g, f.x, f.y, f.H, f.pose, f.color || PLAIN, { look: f.look, ...f.opts, parts, z });
+  const seen = { id: f.id, kind: 'figure', box: onScreen(g, [joints.head, joints.hip, joints.handR, joints.handL, joints.footR, joints.footL], f.H * 0.08) };   // for src/stage.js
+  for (const p of parts) p.seen = seen;
   if (f.over?.body) parts.push({ part: 'over body', z: z + 0.5, draw: () => f.over.body(g, joints) });
   if (f.over?.head) parts.push({ part: 'over head', z: z + 1.5, draw: () => f.over.head(g, joints) });
   return { parts, joints };
+}
+
+// The box round some points, on the screen: what src/stage.js follows from frame to frame.
+function onScreen(g, pts, pad) {
+  const m = g?.getTransform?.(); if (!m || !globalThis.STAGE) return null;
+  const q = pts.map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]), p = pad * Math.hypot(m.a, m.b);
+  return [Math.min(...q.map((a) => a[0])) - p, Math.min(...q.map((a) => a[1])) - p, Math.max(...q.map((a) => a[0])) + p, Math.max(...q.map((a) => a[1])) + p];
+}
+// A thing's layer, whoever does or does not hold it: { id, x, y, w, h, rot, draw(g) } at depth z. id names it for as long as the
+// cut lasts: the same book in the crate, in the hands, in the air and in the fire is one id.
+export function loose(g, o, z = o.z ?? 0) {
+  const c = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map((at) => pointOn(o, at));
+  return { part: 'object', z, seen: { id: o.id, kind: 'thing', box: onScreen(g, c, 0) }, draw: () => { g.save(); g.translate(o.x, o.y); g.rotate(o.rot || 0); o.draw(g); g.restore(); } };
 }
 
 // A point of the object on the screen. at: [u, v] from its middle, in its own width and height (-0.5 to 0.5), turned with it.
@@ -70,8 +86,8 @@ export function interact(g, object, figures) {
   }
   let z = object.z ?? Math.max(...behind.map((p) => p.z)) + 1;
   for (const p of front) if (p.z <= z + 1) p.z = z + 1 + (p.z > 0 ? p.z / 1e4 : 0);   // a hand on the front is on the front, whatever the pose makes of it
-  const parts = done.flatMap((d) => d.parts), a = object.rot || 0;
-  parts.push({ part: 'object', z, draw: () => { g.save(); g.translate(object.x, object.y); g.rotate(a); object.draw(g); g.restore(); } });
+  const parts = done.flatMap((d) => d.parts);
+  parts.push(loose(g, object, z));
   for (const d of done) {
     d.gap = {};
     for (const [side, h] of Object.entries(d.on)) { const at = d.joints['hand' + side]; d.gap[side] = Math.hypot(at[0] - h.target[0], at[1] - h.target[1]) / d.f.H; }
@@ -81,5 +97,8 @@ export function interact(g, object, figures) {
 }
 
 // A thing in the closed hand on `side`, painted just under that arm so that the hand is round it. Call it after the figure's
-// layers are made; draw() paints it where the hand is.
-export function carry(parts, side, draw) { const arm = parts.find((p) => p.part === 'arm' + side); parts.push({ part: 'carried', z: arm.z - 0.5, draw }); return parts; }
+// layers are made. thing: as for loose(), already where the hand has it; or just a function that paints it.
+export function carry(parts, side, thing, g) {
+  const arm = parts.find((p) => p.part === 'arm' + side), z = arm.z - 0.5;
+  parts.push(typeof thing === 'function' ? { part: 'carried', z, draw: thing } : { ...loose(g, thing, z), part: 'carried' }); return parts;
+}

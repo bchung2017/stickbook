@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">
+import { figureParts, interact, loose, paint } from './src/depth.js';
+import { passage, route, audit } from './src/stage.js';
+import { mix, face, walk, WALK, STAND } from './src/kit.js';
+// Two strips. Someone leaves by a door and it shuts on him: he and the door are one thing. A book goes from a crate to the hands, the
+// air and the floor: one book, one id, seen at every moment. Both are also run frame by frame through audit().
+const K = 1.5, CW = 430, CH = 560, H = 380, GY = 500, N = 6;
+const A = { skin: '#efc39c', hair: '#a5562a', coat: '#3f7fd0', trousers: '#26386b', shoes: '#14110f' }, B = { skin: '#c99672', hair: '#1c1712', coat: '#b5533c', trousers: '#2c2833', shoes: '#14110f' };
+const clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); }, lerp = (a, b, k) => a + (b - a) * k;
+const book = (g, w = 74, h = 92, l = 'B') => { g.fillStyle = '#0c0714'; g.fillRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6); g.fillStyle = '#8c3b4a'; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = '#f3e7cb'; g.fillRect(-w * 0.3, -h * 0.34, w * 0.6, h * 0.68); g.fillStyle = '#0c0714'; g.font = `900 ${h * 0.5}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l, 0, 3); };
+function leaves(g, u) {   // u 0 to 3 s
+  const open = ease((u - 0.3) / 0.4) * (1 - ease((u - 2.1) / 0.5)), X = 60, W = 170, mid = X + W / 2, go = Math.max(0, u - 0.3), px = Math.max(mid, 340 - 170 * go), inside = u > 0.3 + (340 - mid) / 170, far = ease((u - 0.3 - (340 - mid) / 170) / 0.35);
+  const door = { id: 'door', x: X, y: GY - 420, w: W, floor: GY, open, hinge: 'left', beyond: (q) => { q.fillStyle = '#e9b765'; q.fillRect(X, GY - 420, W, 420); }, leaf: (q, x, w) => { q.fillStyle = '#45291b'; q.fillRect(x, GY - 420, w, 420); q.fillStyle = '#c9a24a'; q.fillRect(x + w - 16, GY - 210, 8, 8); },
+    frame: (q) => { q.strokeStyle = '#0c0714'; q.lineWidth = 10; q.strokeRect(X, GY - 425, W, 430); } };
+  const pose = inside ? { ...walk(go * 170 / (WALK * H) + far), yaw: lerp(-90, -165, far) } : face(walk((340 - px) / (WALK * H)), -1);
+  const f = figureParts(g, { id: 'she', x: px, y: GY - 8 * far, H: H * (1 - 0.06 * far), look: A, pose: u < 0.3 ? mix({ ...STAND, yaw: -80 }, pose, clamp(u / 0.3)) : pose });
+  paint(passage(g, door, [{ parts: f.parts, where: inside ? 'beyond' : 'here' }]));
+}
+function throws(g, u) {
+  const t = [0.5, 1.2, 1.5, 2.1], crate = [330, GY - 200], hand = [150, GY - 236], body = lerp(62, -58, ease((u - t[0]) / 0.7)), b = route(u, [
+    [t[0], () => ({ x: crate[0], y: crate[1], rot: 0 })], [t[1], (k) => ({ x: lerp(crate[0], hand[0], ease(k)), y: lerp(crate[1], hand[1], ease(k)) - 34 * Math.sin(Math.PI * k), rot: -0.1 * k })],
+    [t[2], (k) => ({ x: hand[0] + 22 * Math.sin(Math.PI * k), y: hand[1], rot: -0.1 - 0.2 * Math.sin(Math.PI * k) })], [t[3], (k) => ({ x: lerp(hand[0], 52, k), y: lerp(hand[1], GY - 40, k * k) - 90 * Math.sin(Math.PI * k), rot: -0.1 - 1.47 * k })], [Infinity, () => ({ x: 52, y: GY - 40, rot: -1.57 })]]);
+  const thing = { id: 'book', w: 74, h: 92, ...b, draw: book }, him = { id: 'he', x: 236, y: GY, H: 400, look: B, pose: { yaw: body, lean: 6 + 8 * ease((t[0] + 0.3 - u) / 0.4), curl: 6, legR: [12, 9, 6], legL: [-12, 9, 4], armR: [40, 10, 40], armL: [40, 10, 40] } };
+  const held = u >= t[0] - 0.15 && u < t[2], back = { part: 'crate', z: -300, draw: () => { for (let i = 3; i > 0; i--) { g.save(); g.translate(crate[0] + 7 * i, crate[1] - 6 * i); book(g, 74, 92, 'CDE'[i - 1]); g.restore(); } } }, front = { part: 'crate', z: held && u > t[0] ? -290 : 200, draw: () => { g.fillStyle = '#6b4630'; g.fillRect(282, GY - 176, 128, 60); g.fillStyle = '#45291b'; g.fillRect(282, GY - 148, 128, 5); g.fillRect(292, GY - 116, 12, 116); g.fillRect(388, GY - 116, 12, 116); } };
+  paint(back, front, held ? interact(g, thing, [{ ...him, hands: { R: { how: 'grip', at: [-0.5, -0.1] }, L: { how: 'grip', at: [0.5, -0.1] } } }]).parts : [figureParts(g, him).parts, loose(g, thing, 40)]);
+}
+const STRIPS = { 'leaves by a door: one thing with it, so it shuts on her': [leaves, 3], 'a book: crate, hands, air, floor. One book, one id': [throws, 2.6] };
+window.stageSheet = () => {
+  const names = Object.keys(STRIPS), c = document.createElement('canvas'); c.width = CW * N * K; c.height = CH * names.length * K; const g = c.getContext('2d'); g.scale(K, K); const bad = [];
+  names.forEach((name, r) => { const [f, d] = STRIPS[name]; for (let i = 0; i < N; i++) { g.save(); g.translate(i * CW, r * CH); g.beginPath(); g.rect(0, 0, CW - 4, CH - 4); g.clip(); g.fillStyle = '#4b2a66'; g.fillRect(0, 0, CW, CH); g.fillStyle = '#241533'; g.fillRect(0, GY, CW, 90); f(g, 0.02 + (d - 0.04) * i / (N - 1)); g.restore(); } g.fillStyle = '#f7efe2'; g.font = '600 17px sans-serif'; g.textAlign = 'left'; g.fillText(name, 12, r * CH + 24);
+    const k = document.createElement('canvas'); k.width = CW; k.height = CH; const q = k.getContext('2d'), frames = []; for (let t = 0; t < d; t += 1 / 30) { globalThis.STAGE = []; f(q, t); frames.push(globalThis.STAGE); } globalThis.STAGE = null;
+    bad.push(...audit(frames, { W: CW, H: CH }).map((b) => `${name}: ${b}`)); });
+  return { url: c.toDataURL('image/png'), bad };
+};
+window.READY = true;
+</script>
