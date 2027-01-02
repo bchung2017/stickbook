@@ -27,11 +27,15 @@ export default shapeCharacter({
   bones: { ...SHORT, torso: 0.18, shoulderW: 0.225, hipW: 0.055 }, height: 0.94,
   rx: 0.305, ry: 0.375, slim: 0.82, body: C.body, shoe: C.shoe, colors: C,
   face: { y: 0.04, gap: 0.2, r: 0.034, squash: 0.9, shine: true, lashes: true, blush: true },
-  path(g, a, b) {
-    g.beginPath(); g.moveTo(0, -0.66 * b);
-    g.bezierCurveTo(-0.22 * a, -1.1 * b, -1.06 * a, -1.08 * b, -1.0 * a, -0.2 * b); g.bezierCurveTo(-0.93 * a, 0.4 * b, -0.34 * a, 0.86 * b, -0.07 * a, 0.975 * b);
+  // From the front, a heart. From the side a heart has no notch: its two lobes line up into one dome, and it is thinner
+  // than it is wide, so the outline is a teardrop (operator, 2027-01-02). In between, the notch fills in as she turns.
+  depth: 0.72,
+  path(g, a, b, t = 0) {
+    const m = (p, q) => p + (q - p) * t, ny = m(-0.66, -0.985) * b, x1 = m(0.22, 0.55) * a, y1 = m(-1.1, -1.0) * b, x2 = m(1.06, 1.0) * a, y2 = m(-1.08, -0.72) * b;
+    g.beginPath(); g.moveTo(0, ny);
+    g.bezierCurveTo(-x1, y1, -x2, y2, -1.0 * a, -0.2 * b); g.bezierCurveTo(-0.93 * a, 0.4 * b, -0.34 * a, 0.86 * b, -0.07 * a, 0.975 * b);
     g.quadraticCurveTo(0, 1.005 * b, 0.07 * a, 0.975 * b);
-    g.bezierCurveTo(0.34 * a, 0.86 * b, 0.93 * a, 0.4 * b, 1.0 * a, -0.2 * b); g.bezierCurveTo(1.06 * a, -1.08 * b, 0.22 * a, -1.1 * b, 0, -0.66 * b);
+    g.bezierCurveTo(0.34 * a, 0.86 * b, 0.93 * a, 0.4 * b, 1.0 * a, -0.2 * b); g.bezierCurveTo(x2, y2, x1, y1, 0, ny);
     g.closePath();
   },
   behind(d) { bunch(d, false); },
