@@ -14,6 +14,10 @@
 //                       clipped to it over the face, and on top unclipped. d: { g, c, H, rx, ry, ow, fx, side, front,
 //                       spread, disc, ell } in the shape's own frame (origin at its centre, turned with its lean).
 // Moods: 'smile' (default), 'happy' (eyes closed in arcs), 'shy' (eyes squeezed, strong blush), 'oh' (round mouth).
+// Turning: the shape is treated as a solid. The face slides towards the side it looks to, the far eye narrows and is gone
+// by profile, the arm on the far side goes behind the shape and the near one over it, and a character's own parts say
+// where they sit around the shape (d.yaw) so they can hide or come forward. Arms should join the shape below the face:
+// set `bones.torso` so the shoulders (0.86 of it above the hip) sit under the mouth.
 // Not designed yet: any view past profile (yaw beyond about 90 either way shows the front face), lying down.
 export const INK = '#2b2524';
 export const SHORT = { head: 0.02, stroke: 0.062, torso: 0.30, thigh: 0.09, shin: 0.09, upper: 0.12, fore: 0.10, shoulderW: 0.30, hipW: 0.10, neck: 0.0 };
@@ -21,14 +25,39 @@ export const SHORT = { head: 0.02, stroke: 0.062, torso: 0.30, thigh: 0.09, shin
 export function shapeCharacter(def) {
   const c = { category: 'shape character', status: 'unreviewed', height: 1, bones: SHORT, ...def };
   c.draw = (g, m, ctx) => drawShape(g, c, m, ctx);
+  c.points = (m, H, pose) => facePoints(c, m, H, pose);
   return c;
 }
 
-function drawShape(g, c, m, { H, pose, mood = 'smile', shadow = true, ground }) {
-  const yaw = (pose.yaw ?? 90) * Math.PI / 180, side = Math.sin(yaw), front = Math.cos(yaw);
-  const ow = H * 0.0095, lw = H * 0.072 * (c.slim || 1), rx = c.rx * H, ry = c.ry * H;
+const turn = (pose) => { const yaw = (pose.yaw ?? 90) * Math.PI / 180; return { yaw, side: Math.sin(yaw), front: Math.cos(yaw) }; };
+
+// The shape's own frame on the skeleton: its centre, and how far it leans.
+function frame(c, m, H) {
   let ux = m.neck[0] - m.hip[0], uy = m.neck[1] - m.hip[1]; const ul = Math.hypot(ux, uy); ux /= ul; uy /= ul;
-  const cx = m.hip[0] + ux * (ry - H * 0.05), cy = m.hip[1] + uy * (ry - H * 0.05), tilt = Math.atan2(ux, -uy);
+  const ry = c.ry * H, cx = m.hip[0] + ux * (ry - H * 0.05), cy = m.hip[1] + uy * (ry - H * 0.05);
+  return { cx, cy, tilt: Math.atan2(ux, -uy) };
+}
+
+// Where the face sits on the shape, in the shape's frame. Each eye: x, and w, how much of its width shows (the far eye
+// narrows as the shape turns and is gone by profile).
+function faceLayout(c, H, side, front) {
+  const rx = c.rx * H, ry = c.ry * H, F = c.face, fx = side * rx * 0.42, ey = F.y * ry, er = H * F.r, spread = Math.max(front, 0.32);
+  const k = Math.min(1, Math.max(0, (front - 0.2) / 0.35));
+  const exo = Math.max(rx * F.gap * spread, er * (0.25 + 0.9 * k));
+  const eyes = [-1, 1].map((s) => { const far = s * side > 0.05; return { s, far, w: far ? k : 1, x: fx + s * (exo + (far ? er * (1 - k) * 0.5 : 0)) }; });
+  return { fx, ey, er, spread, eyes, my: ey + ry * 0.17 };
+}
+
+// The eyes and mouth in screen space, for a pose that has to find them (a hand over an eye).
+function facePoints(c, m, H, pose) {
+  const { side, front } = turn(pose), { cx, cy, tilt } = frame(c, m, H), L = faceLayout(c, H, side, front);
+  const at = (lx, ly) => [cx + lx * Math.cos(tilt) - ly * Math.sin(tilt), cy + lx * Math.sin(tilt) + ly * Math.cos(tilt)];
+  return { eyeL: at(L.eyes[0].x, L.ey), eyeR: at(L.eyes[1].x, L.ey), mouth: at(L.fx, L.my), body: { cx, cy, rx: c.rx * H, ry: c.ry * H, tilt } };
+}
+
+function drawShape(g, c, m, { H, pose, mood = 'smile', shadow = true, ground }) {
+  const { yaw, side, front } = turn(pose), { cx, cy, tilt } = frame(c, m, H);
+  const ow = H * 0.0095, lw = H * 0.072 * (c.slim || 1), rx = c.rx * H, ry = c.ry * H;
   g.save(); g.lineCap = g.lineJoin = 'round';
   const tube = (pts, w, fill) => { for (const [col, ww] of [[INK, w + 2 * ow], [fill, w]]) { g.strokeStyle = col; g.lineWidth = ww; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) g.lineTo(p[0], p[1]); g.stroke(); } };
   const disc = (px, py, r, fill, line = true) => { g.beginPath(); g.arc(px, py, r, 0, 7); g.fillStyle = fill; g.fill(); if (line) { g.lineWidth = ow; g.strokeStyle = INK; g.stroke(); } };
@@ -42,8 +71,9 @@ function drawShape(g, c, m, { H, pose, mood = 'smile', shadow = true, ground }) 
     for (const k of [-0.95, 0, 0.95]) disc(hand[0] + (nx * Math.cos(k) - ny * Math.sin(k)) * H * 0.042, hand[1] + (ny * Math.cos(k) + nx * Math.sin(k)) * H * 0.042, H * 0.021, c.body);
     disc(hand[0], hand[1], H * 0.043, c.body); disc(hand[0] - nx * H * 0.03, hand[1] - ny * H * 0.03, lw * 0.5, c.body, false);
   };
-  // Order: in profile the far arm goes under the shape; legs under it always, far leg first; every other arm over it.
-  const arms = [[1, m.elbowR, m.handR], [-1, m.elbowL, m.handL]], under = ([, , hand]) => Math.abs(front) < 0.5 && hand[2] < 0;
+  // Order: once the shape is turned, the arm on its far side goes under it, so only what reaches past the outline shows;
+  // legs under it always, far leg first; every other arm over it.
+  const arms = [[1, m.elbowR, m.handR], [-1, m.elbowL, m.handL]], under = ([s]) => Math.abs(side) > 0.25 && s * side > 0;
   for (const a of arms) if (under(a)) arm(...a);
   for (const [s, foot] of [[1, m.footR], [-1, m.footL]].sort((a, b) => a[1][2] - b[1][2])) {
     tube([[m.hip[0] + s * front * c.bones.hipW * H, m.hip[1] - H * 0.02], foot], H * 0.1 * (c.slim || 1), c.body);
@@ -52,25 +82,25 @@ function drawShape(g, c, m, { H, pose, mood = 'smile', shadow = true, ground }) 
   }
   const shape = (inset = 0) => c.path(g, rx - inset, ry - inset);
   g.save(); g.translate(cx, cy); g.rotate(tilt);
-  const fx = side * rx * 0.42, spread = Math.max(front, 0.32), d = { g, c, H, rx, ry, ow, fx, side, front, spread, disc, ell };
+  const L = faceLayout(c, H, side, front), { fx, ey, er, spread } = L, F = c.face, d = { g, c, H, rx, ry, ow, fx, yaw, side, front, spread, disc, ell };
   c.behind?.(d);
   shape(); g.fillStyle = c.body; g.fill(); g.lineWidth = ow; g.strokeStyle = INK; g.stroke();
   if (c.inside) { g.save(); shape(ow / 2); g.clip(); c.inside(d); g.restore(); }
   g.save(); shape(ow / 2); g.clip();
-  const F = c.face, ey = F.y * ry, er = H * F.r, exo = Math.max(rx * F.gap * spread, er * 1.15);   // turned to the side, the eyes close up but never overlap
-  for (const s of [-1, 1]) {
-    const ex = fx + s * exo;
-    if (mood === 'shy' || F.blush) { g.beginPath(); g.ellipse(ex + s * rx * 0.24, ey + ry * 0.22, rx * 0.11, ry * 0.065, 0, 0, 7); g.fillStyle = mood === 'shy' ? 'rgba(245,120,150,0.55)' : 'rgba(245,150,170,0.3)'; g.fill(); }
+  for (const { s, far, w, x: ex } of L.eyes) {
+    if ((mood === 'shy' || F.blush) && !(far && w < 0.6)) { g.beginPath(); g.ellipse(ex + s * rx * 0.24 * (far ? w : 1), ey + ry * 0.22, rx * 0.11, ry * 0.065, 0, 0, 7); g.fillStyle = mood === 'shy' ? 'rgba(245,120,150,0.55)' : 'rgba(245,150,170,0.3)'; g.fill(); }
+    if (w < 0.15) continue;   // the far eye, turned out of sight
+    const path = (f) => { g.save(); g.translate(ex, ey); g.scale(w, 1); g.beginPath(); f(); g.restore(); };   // narrowed, its line kept whole
     g.strokeStyle = INK; g.lineWidth = ow * 1.15;
-    if (mood === 'shy') { g.beginPath(); g.moveTo(ex - s * er * 1.1, ey - er * 0.8); g.lineTo(ex + s * er * 0.7, ey); g.lineTo(ex - s * er * 1.1, ey + er * 0.8); g.stroke(); }
-    else if (mood === 'happy') { g.beginPath(); g.arc(ex, ey + er * 0.5, er, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); }
+    if (mood === 'shy') { path(() => { g.moveTo(-s * er * 1.1, -er * 0.8); g.lineTo(s * er * 0.7, 0); g.lineTo(-s * er * 1.1, er * 0.8); }); g.stroke(); }
+    else if (mood === 'happy') { path(() => g.arc(0, er * 0.5, er, Math.PI * 1.12, Math.PI * 1.88)); g.stroke(); }
     else {
-      g.beginPath(); g.ellipse(ex, ey, er * (F.squash || 1), er, 0, 0, 7); g.fillStyle = INK; g.fill();
-      if (F.shine) { g.fillStyle = '#fff'; g.beginPath(); g.arc(ex - er * 0.25, ey - er * 0.38, er * 0.32, 0, 7); g.fill(); g.beginPath(); g.arc(ex + er * 0.3, ey + er * 0.35, er * 0.16, 0, 7); g.fill(); }
-      if (F.lashes) { g.lineWidth = ow * 0.8; for (const k of [0.1, 0.45]) { g.beginPath(); g.moveTo(ex + s * er * 0.8, ey - er * k * 2); g.lineTo(ex + s * er * 1.5, ey - er * (k * 2 + 0.5)); g.stroke(); } }
+      path(() => g.ellipse(0, 0, er * (F.squash || 1), er, 0, 0, 7)); g.fillStyle = INK; g.fill();
+      if (F.shine) { g.fillStyle = '#fff'; path(() => g.arc(-er * 0.25, -er * 0.38, er * 0.32, 0, 7)); g.fill(); path(() => g.arc(er * 0.3, er * 0.35, er * 0.16, 0, 7)); g.fill(); }
+      if (F.lashes) { g.lineWidth = ow * 0.8; for (const q of [0.1, 0.45]) { path(() => { g.moveTo(s * er * 0.8, -er * q * 2); g.lineTo(s * er * 1.5, -er * (q * 2 + 0.5)); }); g.stroke(); } }
     }
   }
-  g.strokeStyle = INK; g.lineWidth = ow * 1.1; const my = ey + ry * 0.17;
+  g.strokeStyle = INK; g.lineWidth = ow * 1.1; const my = L.my;
   if (mood === 'oh') { g.beginPath(); g.ellipse(fx, my + er * 0.3, er * 0.45, er * 0.6, 0, 0, 7); g.stroke(); }
   else { g.beginPath(); g.arc(fx, my - er * 0.5, er * 1.25, Math.PI * 0.18, Math.PI * 0.82); g.stroke(); }
   c.chest?.(d);
