@@ -58,8 +58,9 @@ export function bodyHand(g, kind, at, from, W, skin, up = 1) {
   const r = W * 0.62, d = Math.hypot(at[0] - from[0], at[1] - from[1]) || 1, u = [(at[0] - from[0]) / d, (at[1] - from[1]) / d], n = [u[1] * up, -u[0] * up];
   if (kind === 'flat') { oval(g, skin, at[0] + u[0] * W * 0.14, at[1] + u[1] * W * 0.14, W * 0.84, W * 0.46, Math.atan2(u[1], u[0])); return; }
   disc(g, skin, at[0], at[1], r);
-  if (kind === 'point') {   // one short blunt nub at the side of the fist, along the arm
-    const a = [at[0] + n[0] * W * 0.26, at[1] + n[1] * W * 0.26], b = [a[0] + u[0] * W * 0.84, a[1] + u[1] * W * 0.84];
+  if (kind === 'point') {   // one short blunt nub at the side of the fist, along the arm; but it never stands up out of the hand
+    const rise = Math.max(u[1], -0.3), sx = Math.abs(u[0]) > 0.05 ? Math.sign(u[0]) : up, v = [sx * Math.sqrt(1 - rise * rise), rise], m = u[1] < -0.3 ? [0, -0.5] : n;
+    const a = [at[0] + m[0] * W * 0.26, at[1] + m[1] * W * 0.26], b = [a[0] + v[0] * W * 0.84, a[1] + v[1] * W * 0.84];
     crease(g, skin, a, b, W * 0.46);
   } else if (kind && kind !== 'round') throw new Error(`hand: no hand "${kind}" on a figure`);
 }

@@ -25,7 +25,7 @@ Rules set by the operator:
 - Hands and fingers (operator, 2027-01-02). Hands come from `src/hand.js`, at the two sizes they are seen; `previews/hands.png`
   shows all of them. Never draw one by hand in a film.
   - On a whole figure a hand is an approximation: `round` unless the pose says `handR: 'point'` (one short blunt nub at the
-    side of the fist, along the arm) or `handR: 'flat'` (laid on a thing). "No need for accurate thumb to braille press - just a
+    side of the fist, along the arm, and never standing up out of the hand: `bodyHand()` keeps it near level) or `handR: 'flat'` (laid on a thing). "No need for accurate thumb to braille press - just a
     single nub if necessary": put it roughly where it belongs and don't line it up with a letter or a dot.
   - Nothing else sticks out of a figure's hand: no thumb, no second finger, nothing longer than the hand is wide. The thumbs
     first drawn on a grip: "are those fingers??", "they look like they're flipping me off".
