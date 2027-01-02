@@ -123,8 +123,24 @@ What a shape character cannot do yet:
   hidden behind the shape, and a character's own parts hide or come forward (Heart's bunch and flower). There is no back view;
   beyond about 90 degrees either way the face is still drawn.
 - **Act with the body.** No squash and stretch, no blinking, no hair or hat that lags behind a move. Those belong in the
-  shape character kit when they are made.
+  shape character kit when they are made; `swing()` (below) is what a lagging part is driven by.
 - **Reach far.** Two of them hold hands facing front, not in profile.
+
+## Loose parts (`src/swing.js`)
+
+A hat's lid, hair, a flap or a strap is a weight on a spring, never a switch between two positions. `swing(rest, events)`
+returns its position as a function of t alone:
+
+```js
+import { swing } from './src/swing.js';
+const lid = swing(16, [[1.1, 78], [1.55, 'kick', 14], [6.95, 16]], { stop: [12, 170] });   // degrees
+lid(t)   // flung open at 1.1 s (past 78, then settling), flapped by a jolt at 1.55 s, swung shut at 6.95 s
+```
+
+An event is `[when, new rest]` or `[when, 'kick', size]`. `hz` is swings a second, `damp` how soon it dies away, `stop` what
+the part bounces off, and after `settle` seconds an event is exactly over, so a loop closes if its last event is that long
+before the end. When a figure turns round, move the part's hinge across with a number that goes from one side to the
+other; don't flip it with the face.
 
 ## Body language (`src/gestures.js`)
 

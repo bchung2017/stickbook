@@ -73,6 +73,11 @@ Rules set by the operator:
   a feature branch.
 
 - Reference pictures come from `reference/lookup.mjs` (headed browser, `xvfb-run -a`) and are committed to `references/<action>/`; `reference/README.md` records which sources and wordings work. Text about an action is not a reference: preview fails a new action with no pictures. Look at the grid before drawing and again against the finished strip. If no source returns a usable grid, ask the operator for pictures.
+- A loose part swings (operator, 2027-01-02, of a top hat whose open top jumped between shut and open: "always lerp Lid's
+  lid so that it swings instead of snapping, never have it snap"). Anything hinged or hanging on a figure (a hat's lid,
+  hair, a flap, a strap) goes through `swing()` in `src/swing.js`: sent to a new position it goes past it and settles, a
+  jolt sets it flapping, and it bounces off what it closes against. Never choose its position from a mood or a flag, and
+  never let it jump when the figure turns round: carry it across.
 - A skin draws; it does not pose. Poses, `reach()` and contact stay the skeleton's, at the skin's own proportions
   (`bones()`, `skinReach()` in `src/skin.js`). Don't change `src/stick.js` or an action to suit a skin: every film made so
   far draws through them.
