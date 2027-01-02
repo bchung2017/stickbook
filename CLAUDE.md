@@ -15,8 +15,27 @@ Rules set by the operator:
   that contradicts its references is not ready to show.
 - Contact is solved, never typed. Two bodies, or a body and a thing, that touch go through `src/world.js`: one root
   (the one who leads), everything else solved backwards from the contact. No hand-set distances between people.
+- Contact has a depth as well as a place (operator, 2027-01-02, of a girl whose hand was under the page she was reading,
+  with a loose dot drawn on top for a finger: "we should have a pseudo z depth", "include proper z depth"). Anyone who
+  grabs, holds, touches, wears or carries a thing goes through `interact()` in `src/depth.js`, which says for each hand
+  how it is on the thing: `grip` (an edge: the hand behind, its outer half showing), `touch` (on the front: the whole arm in
+  front) or `fist` (closed round it, or an arm round it: in front). It puts the hands there and the layers in order.
+  Never paint a figure and then the thing he holds, or the other way round, and never draw a hand, a finger or a dot for
+  one by itself: a hand is the end of an arm. `previews/holds.png` shows every way of holding, facing both ways.
+- Hands and fingers (operator, 2027-01-02). A hand is one round shape on the end of an arm, and that is all it is:
+  - No thumbs and no fingers, in any pose, on any thing. The thumbs first drawn on a grip: "are those fingers??", "they
+    look like they're flipping me off". Nothing thin and straight ever sticks out of a hand.
+  - Where a story needs a finger (reading dots, pressing, pointing at a word), the round hand does it: "no need for
+    accurate thumb to braille press - just a single nub if necessary". Put it roughly where it belongs and move it along;
+    don't line it up with a letter or a dot.
+  - Pointing is the whole arm held out straight (`point`), not a finger.
+  - A close-up is the same hand, larger: one blunt rounded nub on the end of a sleeve. Never a fist with one finger up
+    (the session's reading of the rule: the braille short had one filling the frame).
+  - On one thing, keep the two hands about a hand's width apart, so that neither reads as the other's finger (also the
+    session's).
 - `npm run preview` must pass before anything is shown: every new action has a reference, every declared contact
-  holds within 2% of figure height.
+  holds within 2% of figure height, and every hold in `holds.html` is read back from its pixels: what should be in front is.
+  A way of holding that is not on that sheet yet is added to it before a film uses it.
 - Compare the strip with the references yourself first. Show the operator a strip and a clip (`--clip`), once.
 - Only the operator sets `status: 'approved'`. Changing an approved action puts it back to `unreviewed`.
 - Actions lifted from the film keep their code unchanged; say so in `source`. New ones say `new`.

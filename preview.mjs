@@ -58,6 +58,16 @@ if (clips) for (const name of names) {
   ff.stdin.end(); await done;
   console.log(`previews/${name}.mp4  (${seconds.toFixed(1)} s)`);
 }
+// People handling things (src/depth.js): one sheet, each hold read back from its pixels: who is in front of what, and how far off a hand is.
+if (!args.length && !onlySkins) {
+  await page.goto(`http://127.0.0.1:${server.address().port}/holds.html`);
+  await page.waitForFunction('window.READY === true', null, { timeout: 15000 });
+  const { url, bad, worst } = await page.evaluate('window.holdSheet()');
+  fs.writeFileSync(path.join(root, 'previews', 'holds.png'), Buffer.from(url.split(',')[1], 'base64'));
+  for (const b of bad) console.error(b);
+  if (bad.length || worst > 0.02) process.exitCode = 1;
+  console.log(`previews/holds.png   ${bad.length} wrong in depth, worst contact miss ${(worst * 100).toFixed(1)}% of height${bad.length || worst > 0.02 ? '  FAIL' : ''}`);
+}
 // Skins: one sheet each, and one per pair with its hand-hold measured like any other contact.
 if (onlySkins || !args.length) {
   await page.goto(`http://127.0.0.1:${server.address().port}/skins.html`);
