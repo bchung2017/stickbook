@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0"><script type="module">
-import { interact, paint } from './src/depth.js';
+import { interact, carry, paint } from './src/depth.js';
 // People handling things, each case facing right and facing left, drawn by src/depth.js. Every case is also drawn with the
 // object in one flat colour and read back: a hand on the front must be seen, a gripping hand must be behind, its outer half showing.
 const K = 2, H = 400, GY = 500, CW = 430, CH = 560;
@@ -15,11 +15,13 @@ const CASES = {
   'reads with it up before the face': { o: { x: 266, y: 176, w: 120, h: 92, rot: 0, art: page }, f: [{ x: 178, look: C, pose: stand(30, { curl: 10 }), hands: { far: { how: 'grip', at: [0.2, 0.5] }, near: { how: 'grip', at: [-0.3, 0.5] } } }] },
   'hugs a book: both arms round it': { o: { x: 206, y: 248, w: 92, h: 112, rot: -0.06, art: book }, f: [{ x: 196, look: B, pose: stand(36, { curl: 10 }), hands: { far: { how: 'fist', at: [-0.3, 0.26] }, near: { how: 'fist', at: [0.3, 0.1] } } }] },
   'carries a lamp: fist round the handle': { o: { x: 236, y: 360, w: 46, h: 96, rot: 0, art: lamp }, f: [{ x: 196, look: A, pose: stand(64, { armR: [-8, 10, 14] }), hands: { near: { how: 'fist', at: [0, -0.5] } } }] },
+  'a page in one hand, a lamp in the other': { o: { x: 250, y: 236, w: 104, h: 76, rot: 0.06, art: page }, also: 'far', f: [{ x: 168, look: B, pose: stand(64, { armR: [-2, 10, 12] }), hands: { near: { how: 'grip', at: [-0.5, 0.1] } } }] },
   'gives it to someone: a hand each side': { o: { x: 215, y: 262, w: 100, h: 72, rot: 0.02, art: page }, f: [{ x: 90, look: B, pose: stand(66, { armR: [-4, 8, 10] }), hands: { near: { how: 'grip', at: [-0.5, 0.1] } } }, { x: 340, look: C, pose: stand(-66, { armL: [-4, 8, 10] }), hands: { near: { how: 'grip', at: [0.5, 0.1] } } }] },
   'two read one page together': { o: { x: 215, y: 284, w: 150, h: 90, rot: 0, art: page }, f: [{ x: 110, look: A, pose: stand(56, { lean: 12 }), hands: { far: { how: 'grip', at: [-0.34, 0.5] }, near: { how: 'touch', at: [-0.22, 0] } } }, { x: 322, look: B, pose: stand(-56, { lean: 12, armL: [-6, 8, 10] }), hands: { near: { how: 'touch', at: [0.24, -0.1] } } }] },
 };
 const flip = (c) => ({ o: { ...c.o, x: CW - c.o.x, rot: -c.o.rot }, f: c.f.map((f) => ({ ...f, x: CW - f.x, pose: { ...f.pose, yaw: -f.pose.yaw, armR: f.pose.armL, armL: f.pose.armR, legR: f.pose.legL, legL: f.pose.legR }, hands: Object.fromEntries(Object.entries(f.hands).map(([k, h]) => [k, { ...h, at: [-h.at[0], h.at[1]] }])) })) });
-const build = (g, c, flat) => interact(g, { ...c.o, draw: (q) => { if (flat) { q.fillStyle = '#ff00ff'; q.fillRect(-c.o.w / 2, -c.o.h / 2, c.o.w, c.o.h); } else c.o.art(q, c.o.w, c.o.h); } }, c.f.map((f) => ({ H, y: GY, ...f })));
+const build = (g, c, flat) => { const r = held(g, c, flat); if (c.also) { const j = r.figures[0].joints, side = c.f[0].pose.yaw > 0 ? 'R' : 'L', p = j['hand' + side]; carry(r.parts, side, () => { g.save(); g.translate(p[0], p[1] + 44); lamp(g, 46, 96); g.restore(); }); r.also = p; } return r; };
+const held = (g, c, flat) => interact(g, { ...c.o, draw: (q) => { if (flat) { q.fillStyle = '#ff00ff'; q.fillRect(-c.o.w / 2, -c.o.h / 2, c.o.w, c.o.h); } else c.o.art(q, c.o.w, c.o.h); } }, c.f.map((f) => ({ H, y: GY, ...f })));
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 function check(name, c) {
   const k = document.createElement('canvas'); k.width = CW; k.height = CH; const g = k.getContext('2d', { willReadFrequently: true }), r = build(g, c, true), bad = []; paint(r.parts);
@@ -32,6 +34,7 @@ function check(name, c) {
     if (!see(at(-0.34, 0), skin)) bad.push(`${name}: the gripping hand ${side} does not show past the edge`);
     if (!see(at(0.34, 0), '#ff00ff')) bad.push(`${name}: the gripping hand ${side} is not behind it`);
   } });
+  if (r.also && !see(r.also, c.f[0].look.skin)) bad.push(`${name}: the hand that carries the lamp is not round its handle`);
   return { bad, worst };
 }
 window.holdSheet = () => {

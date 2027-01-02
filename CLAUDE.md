@@ -22,15 +22,17 @@ Rules set by the operator:
   front) or `fist` (closed round it, or an arm round it: in front). It puts the hands there and the layers in order.
   Never paint a figure and then the thing he holds, or the other way round, and never draw a hand, a finger or a dot for
   one by itself: a hand is the end of an arm. `previews/holds.png` shows every way of holding, facing both ways.
-- Hands and fingers (operator, 2027-01-02). A hand is one round shape on the end of an arm, and that is all it is:
+- Hands and fingers (operator, 2027-01-02). On a figure, a hand is one round shape on the end of an arm, and that is all it is:
   - No thumbs and no fingers, in any pose, on any thing. The thumbs first drawn on a grip: "are those fingers??", "they
     look like they're flipping me off". Nothing thin and straight ever sticks out of a hand.
   - Where a story needs a finger (reading dots, pressing, pointing at a word), the round hand does it: "no need for
     accurate thumb to braille press - just a single nub if necessary". Put it roughly where it belongs and move it along;
     don't line it up with a letter or a dot.
   - Pointing is the whole arm held out straight (`point`), not a finger.
-  - A close-up is the same hand, larger: one blunt rounded nub on the end of a sleeve. Never a fist with one finger up
-    (the session's reading of the rule: the braille short had one filling the frame).
+  - A close-up, a hand filling the frame, is a shaped fist and not a nub: the operator likes "the shaped fist over the
+    'missing hand' rendition", with "a much shorter index pointer finger". The finger is at the side of the fist, never in
+    the middle, and stands out past the knuckles by about its own width; the other knuckles are rounded and the thumb is
+    tucked under (operator), only its side showing. `fist()` in the braille short (`production/src/braille_p0.js` in the studio repo) is the model.
   - On one thing, keep the two hands about a hand's width apart, so that neither reads as the other's finger (also the
     session's).
 - `npm run preview` must pass before anything is shown: every new action has a reference, every declared contact

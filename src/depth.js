@@ -5,6 +5,7 @@
 //
 //   interact(g, object, figures)   one thing and everyone with a hand on it: hands put on it, layers in order
 //   figureParts(g, figure)         a figure on its own, in layers
+//   carry(parts, side, draw)       a second thing, in a hand that is not on the object: a lamp, a spike
 //   paint(parts, ...)              everything in the picture, far to near
 //
 // Never draw a hand, or a dot for one, over a thing by hand: that is what this is for.
@@ -75,5 +76,10 @@ export function interact(g, object, figures) {
     d.gap = {};
     for (const [side, h] of Object.entries(d.on)) { const at = d.joints['hand' + side]; d.gap[side] = Math.hypot(at[0] - h.target[0], at[1] - h.target[1]) / d.f.H; }
   }
+  if (globalThis.HOLDS) { const m = g.getTransform(); for (const d of done) for (const [side, h] of Object.entries(d.on)) { const [x, y] = d.joints['hand' + side]; globalThis.HOLDS.push({ how: h.how, x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f, size: d.f.H * m.a }); } }   // for a sheet of close-ups
   return { z, parts, figures: done.map(({ joints, pose, gap, on }) => ({ joints, pose, gap, on })) };
 }
+
+// A thing in the closed hand on `side`, painted just under that arm so that the hand is round it. Call it after the figure's
+// layers are made; draw() paints it where the hand is.
+export function carry(parts, side, draw) { const arm = parts.find((p) => p.part === 'arm' + side); parts.push({ part: 'carried', z: arm.z - 0.5, draw }); return parts; }
